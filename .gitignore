@@ -25,6 +25,16 @@ wandb/
 logs/
 *.log
 
+# Temporary
+*.json
+# *.npy
+# *.pkl
+# *.b2nd
+# *.npz
+# *png
+*txt
+third_party/
+
 # nnUNet
 data/nnUNet_raw/
 data/nnUNet_preprocessed/
@@ -35,9 +45,9 @@ data/nnUNet_results/
 *.nii.gz
 
 # Model checkpoints
-checkpoints/
-*.pth
-*.pt
+# checkpoints/
+# *.pth
+# *.pt
 
 # Experiment outputs
 outputs/
