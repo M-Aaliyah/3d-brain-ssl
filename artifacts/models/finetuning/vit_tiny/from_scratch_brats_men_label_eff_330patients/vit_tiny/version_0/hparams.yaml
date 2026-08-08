@@ -1,0 +1,50 @@
+amsgrad: false
+betas: !!python/tuple
+- 0.9
+- 0.999
+config:
+  allow_missing_modalities: false
+  augmentation_preset: basic
+  batch_size: 2
+  effective_batch_size: 2
+  epochs: 150
+  experiment: scratch_vit_scratch_vit_tiny
+  image_extension: .npy
+  labels:
+  - 0
+  - 1
+  - 2
+  - 3
+  learning_rate: 3.0e-05
+  loss_fn: ce
+  lr_scheduler: cosine
+  model_dimensions: 3D
+  model_name: vit_tiny
+  num_classes: 4
+  num_devices: 1
+  num_modalities: 4
+  num_workers: 8
+  patch_size: !!python/tuple
+  - 96
+  - 96
+  - 96
+  precision: bf16-mixed
+  pretrained_ckpt: null
+  run_type: scratch
+  save_dir: /vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/models/finetuning/vit_tiny/scratch_label_eff_330patients/vit_tiny
+  seed: 807035851
+  task_type: segmentation
+  train_batches_per_epoch: 250
+  train_data_dir: /vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/data/brats_men_yucca_preprocessed
+  train_dataset_size: 339
+  val_dataset_size: 100
+  version: 0
+  version_dir: /vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/models/finetuning/vit_tiny/scratch_label_eff_330patients/vit_tiny/version_0
+  weight_decay: 3.0e-05
+eps: 1.0e-08
+learning_rate: 3.0e-05
+loss_fn: ce
+lr_scheduler: cosine
+model_size: vit_tiny
+vit_patch_size: 16
+weight_decay: 3.0e-05

@@ -1,0 +1,50 @@
+amsgrad: false
+betas: !!python/tuple
+- 0.9
+- 0.999
+config:
+  allow_missing_modalities: false
+  augmentation_preset: basic
+  batch_size: 2
+  effective_batch_size: 2
+  epochs: 150
+  experiment: voco_vit_finetune_vit_tiny
+  image_extension: .npy
+  labels:
+  - 0
+  - 1
+  - 2
+  - 3
+  learning_rate: 3.0e-05
+  loss_fn: dicece
+  lr_scheduler: warmup_cosine
+  model_dimensions: 3D
+  model_name: vit_tiny
+  num_classes: 4
+  num_devices: 1
+  num_modalities: 4
+  num_workers: 8
+  patch_size: !!python/tuple
+  - 96
+  - 96
+  - 96
+  precision: bf16-mixed
+  pretrained_ckpt: /vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/models/pretraining/voco/FOMO60k/vit_tiny/versions/version_0/last.ckpt
+  run_type: finetune
+  save_dir: /vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/models/finetuning/vit_tiny/voco_vit_label_eff_83patients/vit_tiny
+  seed: 807004651
+  task_type: segmentation
+  train_batches_per_epoch: 250
+  train_data_dir: /vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/data/brats_men_yucca_preprocessed
+  train_dataset_size: 83
+  val_dataset_size: 100
+  version: 0
+  version_dir: /vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/models/finetuning/vit_tiny/voco_vit_label_eff_83patients/vit_tiny/version_0
+  weight_decay: 1.0e-05
+eps: 1.0e-08
+learning_rate: 3.0e-05
+loss_fn: dicece
+lr_scheduler: warmup_cosine
+model_size: vit_tiny
+vit_patch_size: 16
+weight_decay: 1.0e-05

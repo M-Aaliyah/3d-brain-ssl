@@ -1,0 +1,52 @@
+amsgrad: false
+betas: !!python/tuple
+- 0.9
+- 0.999
+compile_mode: default
+config:
+  allow_missing_modalities: false
+  augmentation_preset: basic
+  batch_size: 2
+  effective_batch_size: 2
+  epochs: 150
+  experiment: amaes_finetune_unet_b
+  image_extension: .npy
+  labels:
+  - 0
+  - 1
+  - 2
+  - 3
+  learning_rate: 0.0002
+  loss_fn: dicece
+  lr_scheduler: cosine
+  model_dimensions: 3D
+  model_name: unet_b
+  num_classes: 4
+  num_devices: 1
+  num_modalities: 4
+  num_workers: 8
+  patch_size: !!python/tuple
+  - 96
+  - 96
+  - 96
+  precision: bf16-mixed
+  pretrained_ckpt: /vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/models/pretraining/amaes/FOMO60k/unet_b_lw_dec/versions/version_0/last.ckpt
+  run_type: finetune
+  save_dir: /vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/models/finetuning/amaes/encoder_only_unfrozen_label_eff_330patients/unet_b
+  seed: 622234910
+  task_type: segmentation
+  train_batches_per_epoch: 250
+  train_data_dir: /vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/data/brats_men_yucca_preprocessed
+  train_dataset_size: 339
+  val_dataset_size: 100
+  version: 0
+  version_dir: /vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/models/finetuning/amaes/encoder_only_unfrozen_label_eff_330patients/unet_b/version_0
+  weight_decay: 3.0e-05
+decoder_init: random
+deep_supervision: false
+do_compile: false
+eps: 1.0e-08
+learning_rate: 0.0002
+loss_fn: dicece
+lr_scheduler: cosine
+weight_decay: 3.0e-05
