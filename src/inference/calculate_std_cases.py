@@ -3,27 +3,33 @@
 Compute mean +- std for LesionWise and Legacy Dice/HD95 from a brats_men_metrics.csv produced by
 evaluate_brats_men.py.
 
-Usage:
+Usage examples:
     python src/inference/calculate_std_cases.py \
-        --csv        artifacts/results/fomo2jomo/mmunetvae/fomo2jomo_eval_bratsmen/brats_men_metrics.csv \
+        --csv        /vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/results/fomo2jomo/encoder_only/brats_men_metrics.csv \
         --model      fomo2jomo \
-        --output     artifacts/results/fomo2jomo/fomo2jomo_bratsmen_std_cases.log
+        --output     artifacts/results/fomo2jomo/encoder_only/fomo2jomo_bratsmen_std_cases.log
 
     python src/inference/calculate_std_cases.py \
-        --csv        /vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/results/amaes/brats_men_metrics.csv \
+        --csv        /vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/results/amaes/encoder_only/brats_men_metrics.csv \
         --model      amaes \
-        --output     artifacts/results/amaes/amaes_bratsmen_std_cases.log
+        --output     artifacts/results/amaes/encoder_only/amaes_bratsmen_std_cases.log
 
     python src/inference/calculate_std_cases.py \
         --csv        /vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/results/nnunet/nnunet_150epochs/brats_men_metrics.csv \
         --model      nnunet \
         --output     artifacts/results/nnunet/nnunet_150epochs/nnunet_bratsmen_std_cases.log
-"""
+    
+    python src/inference/calculate_std_cases.py \
+        --csv        /vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/results/fomo2jomo/from_scratch_brats_men/brats_men_metrics.csv \
+        --model      fomo2jomo_scratch \
+        --output     artifacts/results/fomo2jomo/from_scratch_brats_men/fomo2jomo_scratch_bratsmen_std_cases.log
 
+"""
 import argparse
 import pandas as pd
 from pathlib import Path
 from datetime import datetime
+
 
 METRICS = {
     "LesionWise Dice": "LesionWise_Score_Dice",

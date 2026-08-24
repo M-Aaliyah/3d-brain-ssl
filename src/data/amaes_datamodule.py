@@ -9,7 +9,7 @@ from yucca.pipeline.configuration.split_data import SplitConfig
 from yucca.functional.array_operations.matrix_ops import get_max_rotated_size
 from yucca.modules.data.augmentation.transforms.Spatial import Spatial
 
-from data.amaes_dataset import PretrainDataset
+from data.dataset import PretrainDataset
 
 
 class PretrainDataModule(pl.LightningDataModule):
