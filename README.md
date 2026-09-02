@@ -9,6 +9,7 @@ Pre-Training for 3D Medical Image Analysis" by Aaliyah Merchant.
 Experiments compare multiple self-supervised learning (SSL) objectives under
 architecture-matched controls, different amounts of labelled downstream data,
 frozen and fully finetuned encoder adaptations, and two medical imaging domains.
+
 ---
 
 ## Overview
@@ -38,6 +39,7 @@ SSL pretraining.
 
 A single-model **nnU-Net** configuration is additionally used as a strong
 task-specific supervised reference.
+
 ---
 
 ## Repository Structure
