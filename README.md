@@ -144,9 +144,7 @@ Neuroimaging. GitHub, 2026. URL https://github.com/NYUMedML/Neuro-JEPA. [Code].
 Jonas Richiardi, et al. FOMO25 Challenge Code Team: FOMO2JOMO. GitHub, 2025.
 URL https://github.com/jbanusco/fomo25. [Code].
 
-[4] Linshan Wu, Jiaxin Zhuang, and Hao Chen. VoCo. GitHub, 2025. URL https://github.
-com/Luffy03/VoCo. [Code].
+[4] Linshan Wu, Jiaxin Zhuang, and Hao Chen. VoCo. GitHub, 2025. URL https://github.com/Luffy03/VoCo. [Code].
 
 [5] Rachit Saluja and Verena Chung. BraTS 2023 Lesion-Wise Performance Metrics for
-Segmentation Challenges. GitHub, 2023. URL https://github.com/rachitsaluja/
-BraTS-2023-Metrics. [Code].
+Segmentation Challenges. GitHub, 2023. URL https://github.com/rachitsaluja/BraTS-2023-Metrics. [Code].
