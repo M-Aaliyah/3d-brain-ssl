@@ -1,0 +1,556 @@
+{
+  "method": "scratch_unet_b_care",
+  "n_configs": 60,
+  "n_done": 60,
+  "all_results": [
+    {
+      "run_tag": "lr_2em04_wd_1em05_ce_warmup_cosine",
+      "lr": 0.0002,
+      "weight_decay": 1e-05,
+      "loss_fn": "ce",
+      "lr_scheduler": "warmup_cosine",
+      "best_val_dice": 0.9628019332885742,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_2em04_wd_1em05_ce_warmup_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_2em04_wd_3em05_dicece_warmup_cosine",
+      "lr": 0.0002,
+      "weight_decay": 3e-05,
+      "loss_fn": "dicece",
+      "lr_scheduler": "warmup_cosine",
+      "best_val_dice": 0.9626028537750244,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_2em04_wd_3em05_dicece_warmup_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_2em04_wd_3em05_tversky_ce_cosine",
+      "lr": 0.0002,
+      "weight_decay": 3e-05,
+      "loss_fn": "tversky_ce",
+      "lr_scheduler": "cosine",
+      "best_val_dice": 0.9625317454338074,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_2em04_wd_3em05_tversky_ce_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_1em04_wd_3em05_dicece_warmup_cosine",
+      "lr": 0.0001,
+      "weight_decay": 3e-05,
+      "loss_fn": "dicece",
+      "lr_scheduler": "warmup_cosine",
+      "best_val_dice": 0.9623387455940247,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_1em04_wd_3em05_dicece_warmup_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_2em04_wd_3em05_dice_cyclic",
+      "lr": 0.0002,
+      "weight_decay": 3e-05,
+      "loss_fn": "dice",
+      "lr_scheduler": "cyclic",
+      "best_val_dice": 0.9622285962104797,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_2em04_wd_3em05_dice_cyclic/best.ckpt"
+    },
+    {
+      "run_tag": "lr_2em04_wd_1em05_dicece_cyclic",
+      "lr": 0.0002,
+      "weight_decay": 1e-05,
+      "loss_fn": "dicece",
+      "lr_scheduler": "cyclic",
+      "best_val_dice": 0.9618974328041077,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_2em04_wd_1em05_dicece_cyclic/best.ckpt"
+    },
+    {
+      "run_tag": "lr_2em04_wd_1em05_ce_cyclic",
+      "lr": 0.0002,
+      "weight_decay": 1e-05,
+      "loss_fn": "ce",
+      "lr_scheduler": "cyclic",
+      "best_val_dice": 0.9618842005729675,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_2em04_wd_1em05_ce_cyclic/best.ckpt"
+    },
+    {
+      "run_tag": "lr_2em04_wd_1em05_ce_cosine",
+      "lr": 0.0002,
+      "weight_decay": 1e-05,
+      "loss_fn": "ce",
+      "lr_scheduler": "cosine",
+      "best_val_dice": 0.9618663191795349,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_2em04_wd_1em05_ce_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_1em04_wd_3em05_ce_warmup_cosine",
+      "lr": 0.0001,
+      "weight_decay": 3e-05,
+      "loss_fn": "ce",
+      "lr_scheduler": "warmup_cosine",
+      "best_val_dice": 0.9618456959724426,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_1em04_wd_3em05_ce_warmup_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_1em04_wd_1em05_dice_focal_warmup_cosine",
+      "lr": 0.0001,
+      "weight_decay": 1e-05,
+      "loss_fn": "dice_focal",
+      "lr_scheduler": "warmup_cosine",
+      "best_val_dice": 0.9618093371391296,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_1em04_wd_1em05_dice_focal_warmup_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_2em04_wd_1em05_tversky_ce_warmup_cosine",
+      "lr": 0.0002,
+      "weight_decay": 1e-05,
+      "loss_fn": "tversky_ce",
+      "lr_scheduler": "warmup_cosine",
+      "best_val_dice": 0.9617967009544373,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_2em04_wd_1em05_tversky_ce_warmup_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_1em04_wd_1em05_ce_warmup_cosine",
+      "lr": 0.0001,
+      "weight_decay": 1e-05,
+      "loss_fn": "ce",
+      "lr_scheduler": "warmup_cosine",
+      "best_val_dice": 0.9617961049079895,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_1em04_wd_1em05_ce_warmup_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_2em04_wd_1em05_dicece_warmup_cosine",
+      "lr": 0.0002,
+      "weight_decay": 1e-05,
+      "loss_fn": "dicece",
+      "lr_scheduler": "warmup_cosine",
+      "best_val_dice": 0.961744487285614,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_2em04_wd_1em05_dicece_warmup_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_1em04_wd_3em05_dice_focal_warmup_cosine",
+      "lr": 0.0001,
+      "weight_decay": 3e-05,
+      "loss_fn": "dice_focal",
+      "lr_scheduler": "warmup_cosine",
+      "best_val_dice": 0.9617328643798828,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_1em04_wd_3em05_dice_focal_warmup_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_2em04_wd_3em05_dicece_cyclic",
+      "lr": 0.0002,
+      "weight_decay": 3e-05,
+      "loss_fn": "dicece",
+      "lr_scheduler": "cyclic",
+      "best_val_dice": 0.961719810962677,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_2em04_wd_3em05_dicece_cyclic/best.ckpt"
+    },
+    {
+      "run_tag": "lr_1em04_wd_3em05_tversky_ce_cosine",
+      "lr": 0.0001,
+      "weight_decay": 3e-05,
+      "loss_fn": "tversky_ce",
+      "lr_scheduler": "cosine",
+      "best_val_dice": 0.961475133895874,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_1em04_wd_3em05_tversky_ce_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_1em04_wd_3em05_ce_cyclic",
+      "lr": 0.0001,
+      "weight_decay": 3e-05,
+      "loss_fn": "ce",
+      "lr_scheduler": "cyclic",
+      "best_val_dice": 0.9614071846008301,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_1em04_wd_3em05_ce_cyclic/best.ckpt"
+    },
+    {
+      "run_tag": "lr_2em04_wd_3em05_dice_focal_warmup_cosine",
+      "lr": 0.0002,
+      "weight_decay": 3e-05,
+      "loss_fn": "dice_focal",
+      "lr_scheduler": "warmup_cosine",
+      "best_val_dice": 0.9613191485404968,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_2em04_wd_3em05_dice_focal_warmup_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_1em04_wd_3em05_dicece_cosine",
+      "lr": 0.0001,
+      "weight_decay": 3e-05,
+      "loss_fn": "dicece",
+      "lr_scheduler": "cosine",
+      "best_val_dice": 0.9613083004951477,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_1em04_wd_3em05_dicece_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_1em04_wd_1em05_tversky_ce_warmup_cosine",
+      "lr": 0.0001,
+      "weight_decay": 1e-05,
+      "loss_fn": "tversky_ce",
+      "lr_scheduler": "warmup_cosine",
+      "best_val_dice": 0.9613049030303955,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_1em04_wd_1em05_tversky_ce_warmup_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_1em04_wd_3em05_ce_cosine",
+      "lr": 0.0001,
+      "weight_decay": 3e-05,
+      "loss_fn": "ce",
+      "lr_scheduler": "cosine",
+      "best_val_dice": 0.9612942337989807,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_1em04_wd_3em05_ce_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_2em04_wd_1em05_dicece_cosine",
+      "lr": 0.0002,
+      "weight_decay": 1e-05,
+      "loss_fn": "dicece",
+      "lr_scheduler": "cosine",
+      "best_val_dice": 0.9612030982971191,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_2em04_wd_1em05_dicece_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_1em04_wd_1em05_tversky_ce_cosine",
+      "lr": 0.0001,
+      "weight_decay": 1e-05,
+      "loss_fn": "tversky_ce",
+      "lr_scheduler": "cosine",
+      "best_val_dice": 0.9611063003540039,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_1em04_wd_1em05_tversky_ce_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_2em04_wd_1em05_dice_focal_warmup_cosine",
+      "lr": 0.0002,
+      "weight_decay": 1e-05,
+      "loss_fn": "dice_focal",
+      "lr_scheduler": "warmup_cosine",
+      "best_val_dice": 0.9610905647277832,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_2em04_wd_1em05_dice_focal_warmup_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_2em04_wd_3em05_tversky_ce_warmup_cosine",
+      "lr": 0.0002,
+      "weight_decay": 3e-05,
+      "loss_fn": "tversky_ce",
+      "lr_scheduler": "warmup_cosine",
+      "best_val_dice": 0.9609488844871521,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_2em04_wd_3em05_tversky_ce_warmup_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_1em04_wd_1em05_ce_cyclic",
+      "lr": 0.0001,
+      "weight_decay": 1e-05,
+      "loss_fn": "ce",
+      "lr_scheduler": "cyclic",
+      "best_val_dice": 0.9609313011169434,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_1em04_wd_1em05_ce_cyclic/best.ckpt"
+    },
+    {
+      "run_tag": "lr_2em04_wd_1em05_tversky_ce_cyclic",
+      "lr": 0.0002,
+      "weight_decay": 1e-05,
+      "loss_fn": "tversky_ce",
+      "lr_scheduler": "cyclic",
+      "best_val_dice": 0.9608857035636902,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_2em04_wd_1em05_tversky_ce_cyclic/best.ckpt"
+    },
+    {
+      "run_tag": "lr_2em04_wd_1em05_dice_warmup_cosine",
+      "lr": 0.0002,
+      "weight_decay": 1e-05,
+      "loss_fn": "dice",
+      "lr_scheduler": "warmup_cosine",
+      "best_val_dice": 0.960873544216156,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_2em04_wd_1em05_dice_warmup_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_1em04_wd_3em05_tversky_ce_warmup_cosine",
+      "lr": 0.0001,
+      "weight_decay": 3e-05,
+      "loss_fn": "tversky_ce",
+      "lr_scheduler": "warmup_cosine",
+      "best_val_dice": 0.9608128070831299,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_1em04_wd_3em05_tversky_ce_warmup_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_2em04_wd_3em05_ce_cosine",
+      "lr": 0.0002,
+      "weight_decay": 3e-05,
+      "loss_fn": "ce",
+      "lr_scheduler": "cosine",
+      "best_val_dice": 0.9606809020042419,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_2em04_wd_3em05_ce_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_1em04_wd_1em05_dicece_warmup_cosine",
+      "lr": 0.0001,
+      "weight_decay": 1e-05,
+      "loss_fn": "dicece",
+      "lr_scheduler": "warmup_cosine",
+      "best_val_dice": 0.9606254696846008,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_1em04_wd_1em05_dicece_warmup_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_1em04_wd_1em05_dice_focal_cosine",
+      "lr": 0.0001,
+      "weight_decay": 1e-05,
+      "loss_fn": "dice_focal",
+      "lr_scheduler": "cosine",
+      "best_val_dice": 0.960560142993927,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_1em04_wd_1em05_dice_focal_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_2em04_wd_1em05_dice_focal_cyclic",
+      "lr": 0.0002,
+      "weight_decay": 1e-05,
+      "loss_fn": "dice_focal",
+      "lr_scheduler": "cyclic",
+      "best_val_dice": 0.9605458378791809,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_2em04_wd_1em05_dice_focal_cyclic/best.ckpt"
+    },
+    {
+      "run_tag": "lr_1em04_wd_1em05_tversky_ce_cyclic",
+      "lr": 0.0001,
+      "weight_decay": 1e-05,
+      "loss_fn": "tversky_ce",
+      "lr_scheduler": "cyclic",
+      "best_val_dice": 0.9604414105415344,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_1em04_wd_1em05_tversky_ce_cyclic/best.ckpt"
+    },
+    {
+      "run_tag": "lr_1em04_wd_1em05_ce_cosine",
+      "lr": 0.0001,
+      "weight_decay": 1e-05,
+      "loss_fn": "ce",
+      "lr_scheduler": "cosine",
+      "best_val_dice": 0.9603433609008789,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_1em04_wd_1em05_ce_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_2em04_wd_3em05_dicece_cosine",
+      "lr": 0.0002,
+      "weight_decay": 3e-05,
+      "loss_fn": "dicece",
+      "lr_scheduler": "cosine",
+      "best_val_dice": 0.9603323936462402,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_2em04_wd_3em05_dicece_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_2em04_wd_3em05_tversky_ce_cyclic",
+      "lr": 0.0002,
+      "weight_decay": 3e-05,
+      "loss_fn": "tversky_ce",
+      "lr_scheduler": "cyclic",
+      "best_val_dice": 0.9603312611579895,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_2em04_wd_3em05_tversky_ce_cyclic/best.ckpt"
+    },
+    {
+      "run_tag": "lr_1em04_wd_3em05_dice_warmup_cosine",
+      "lr": 0.0001,
+      "weight_decay": 3e-05,
+      "loss_fn": "dice",
+      "lr_scheduler": "warmup_cosine",
+      "best_val_dice": 0.9603249430656433,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_1em04_wd_3em05_dice_warmup_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_2em04_wd_1em05_dice_cosine",
+      "lr": 0.0002,
+      "weight_decay": 1e-05,
+      "loss_fn": "dice",
+      "lr_scheduler": "cosine",
+      "best_val_dice": 0.9602527022361755,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_2em04_wd_1em05_dice_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_1em04_wd_3em05_dice_cosine",
+      "lr": 0.0001,
+      "weight_decay": 3e-05,
+      "loss_fn": "dice",
+      "lr_scheduler": "cosine",
+      "best_val_dice": 0.9602023959159851,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_1em04_wd_3em05_dice_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_1em04_wd_3em05_dice_focal_cosine",
+      "lr": 0.0001,
+      "weight_decay": 3e-05,
+      "loss_fn": "dice_focal",
+      "lr_scheduler": "cosine",
+      "best_val_dice": 0.9602006077766418,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_1em04_wd_3em05_dice_focal_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_2em04_wd_3em05_dice_focal_cosine",
+      "lr": 0.0002,
+      "weight_decay": 3e-05,
+      "loss_fn": "dice_focal",
+      "lr_scheduler": "cosine",
+      "best_val_dice": 0.9601762294769287,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_2em04_wd_3em05_dice_focal_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_1em04_wd_3em05_dice_focal_cyclic",
+      "lr": 0.0001,
+      "weight_decay": 3e-05,
+      "loss_fn": "dice_focal",
+      "lr_scheduler": "cyclic",
+      "best_val_dice": 0.9600580334663391,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_1em04_wd_3em05_dice_focal_cyclic/best.ckpt"
+    },
+    {
+      "run_tag": "lr_1em04_wd_1em05_dicece_cosine",
+      "lr": 0.0001,
+      "weight_decay": 1e-05,
+      "loss_fn": "dicece",
+      "lr_scheduler": "cosine",
+      "best_val_dice": 0.9600291848182678,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_1em04_wd_1em05_dicece_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_1em04_wd_1em05_dicece_cyclic",
+      "lr": 0.0001,
+      "weight_decay": 1e-05,
+      "loss_fn": "dicece",
+      "lr_scheduler": "cyclic",
+      "best_val_dice": 0.9600224494934082,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_1em04_wd_1em05_dicece_cyclic/best.ckpt"
+    },
+    {
+      "run_tag": "lr_2em04_wd_1em05_dice_cyclic",
+      "lr": 0.0002,
+      "weight_decay": 1e-05,
+      "loss_fn": "dice",
+      "lr_scheduler": "cyclic",
+      "best_val_dice": 0.959956169128418,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_2em04_wd_1em05_dice_cyclic/best.ckpt"
+    },
+    {
+      "run_tag": "lr_1em04_wd_1em05_dice_warmup_cosine",
+      "lr": 0.0001,
+      "weight_decay": 1e-05,
+      "loss_fn": "dice",
+      "lr_scheduler": "warmup_cosine",
+      "best_val_dice": 0.9599094390869141,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_1em04_wd_1em05_dice_warmup_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_2em04_wd_1em05_tversky_ce_cosine",
+      "lr": 0.0002,
+      "weight_decay": 1e-05,
+      "loss_fn": "tversky_ce",
+      "lr_scheduler": "cosine",
+      "best_val_dice": 0.9598932266235352,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_2em04_wd_1em05_tversky_ce_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_1em04_wd_3em05_dicece_cyclic",
+      "lr": 0.0001,
+      "weight_decay": 3e-05,
+      "loss_fn": "dicece",
+      "lr_scheduler": "cyclic",
+      "best_val_dice": 0.9598663449287415,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_1em04_wd_3em05_dicece_cyclic/best.ckpt"
+    },
+    {
+      "run_tag": "lr_2em04_wd_3em05_dice_focal_cyclic",
+      "lr": 0.0002,
+      "weight_decay": 3e-05,
+      "loss_fn": "dice_focal",
+      "lr_scheduler": "cyclic",
+      "best_val_dice": 0.9597646594047546,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_2em04_wd_3em05_dice_focal_cyclic/best.ckpt"
+    },
+    {
+      "run_tag": "lr_2em04_wd_3em05_ce_warmup_cosine",
+      "lr": 0.0002,
+      "weight_decay": 3e-05,
+      "loss_fn": "ce",
+      "lr_scheduler": "warmup_cosine",
+      "best_val_dice": 0.9595951437950134,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_2em04_wd_3em05_ce_warmup_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_2em04_wd_3em05_ce_cyclic",
+      "lr": 0.0002,
+      "weight_decay": 3e-05,
+      "loss_fn": "ce",
+      "lr_scheduler": "cyclic",
+      "best_val_dice": 0.9595799446105957,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_2em04_wd_3em05_ce_cyclic/best.ckpt"
+    },
+    {
+      "run_tag": "lr_1em04_wd_1em05_dice_focal_cyclic",
+      "lr": 0.0001,
+      "weight_decay": 1e-05,
+      "loss_fn": "dice_focal",
+      "lr_scheduler": "cyclic",
+      "best_val_dice": 0.9593062996864319,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_1em04_wd_1em05_dice_focal_cyclic/best.ckpt"
+    },
+    {
+      "run_tag": "lr_2em04_wd_3em05_dice_warmup_cosine",
+      "lr": 0.0002,
+      "weight_decay": 3e-05,
+      "loss_fn": "dice",
+      "lr_scheduler": "warmup_cosine",
+      "best_val_dice": 0.9592857360839844,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_2em04_wd_3em05_dice_warmup_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_1em04_wd_1em05_dice_cyclic",
+      "lr": 0.0001,
+      "weight_decay": 1e-05,
+      "loss_fn": "dice",
+      "lr_scheduler": "cyclic",
+      "best_val_dice": 0.9591628909111023,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_1em04_wd_1em05_dice_cyclic/best.ckpt"
+    },
+    {
+      "run_tag": "lr_1em04_wd_1em05_dice_cosine",
+      "lr": 0.0001,
+      "weight_decay": 1e-05,
+      "loss_fn": "dice",
+      "lr_scheduler": "cosine",
+      "best_val_dice": 0.9590532779693604,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_1em04_wd_1em05_dice_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_1em04_wd_3em05_tversky_ce_cyclic",
+      "lr": 0.0001,
+      "weight_decay": 3e-05,
+      "loss_fn": "tversky_ce",
+      "lr_scheduler": "cyclic",
+      "best_val_dice": 0.9589676260948181,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_1em04_wd_3em05_tversky_ce_cyclic/best.ckpt"
+    },
+    {
+      "run_tag": "lr_2em04_wd_1em05_dice_focal_cosine",
+      "lr": 0.0002,
+      "weight_decay": 1e-05,
+      "loss_fn": "dice_focal",
+      "lr_scheduler": "cosine",
+      "best_val_dice": 0.9588125348091125,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_2em04_wd_1em05_dice_focal_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_2em04_wd_3em05_dice_cosine",
+      "lr": 0.0002,
+      "weight_decay": 3e-05,
+      "loss_fn": "dice",
+      "lr_scheduler": "cosine",
+      "best_val_dice": 0.9585496783256531,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_2em04_wd_3em05_dice_cosine/best.ckpt"
+    },
+    {
+      "run_tag": "lr_1em04_wd_3em05_dice_cyclic",
+      "lr": 0.0001,
+      "weight_decay": 3e-05,
+      "loss_fn": "dice",
+      "lr_scheduler": "cyclic",
+      "best_val_dice": 0.9579549431800842,
+      "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_1em04_wd_3em05_dice_cyclic/best.ckpt"
+    }
+  ],
+  "best": {
+    "run_tag": "lr_2em04_wd_1em05_ce_warmup_cosine",
+    "lr": 0.0002,
+    "weight_decay": 1e-05,
+    "loss_fn": "ce",
+    "lr_scheduler": "warmup_cosine",
+    "best_val_dice": 0.9628019332885742,
+    "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_2em04_wd_1em05_ce_warmup_cosine/best.ckpt"
+  }
+}

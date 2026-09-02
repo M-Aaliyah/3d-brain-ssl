@@ -1,0 +1,10 @@
+{
+  "method": "voco_unetb",
+  "lr": 0.0001,
+  "weight_decay": 3e-05,
+  "loss_fn": "dice_focal",
+  "lr_scheduler": "warmup_cosine",
+  "best_val_dice": 0.8969622850418091,
+  "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/voco_unetb/voco_unetb/lr_1em04_wd_3em05_dice_focal_warmup_cosine/best.ckpt",
+  "next_step": "Run finetune_brats_men_voco_unetb.py with --learning_rate 1e-04 --weight_decay 3e-05 --loss_fn dice_focal --lr_scheduler warmup_cosine "
+}

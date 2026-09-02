@@ -1,0 +1,10 @@
+{
+  "method": "scratch_mmunetvae",
+  "lr": 0.0001,
+  "weight_decay": 1e-05,
+  "loss_fn": "dicece",
+  "lr_scheduler": "cosine",
+  "best_val_dice": 0.8253511190414429,
+  "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/mmunetvae/from_scratch_brats_men/lr_1em04_wd_1em05_dicece_cosine/best.ckpt",
+  "next_step": "Run finetune_brats_men_scratch_mmunetvae.py with --learning_rate 1e-04 --weight_decay 1e-05 --loss_fn dicece --lr_scheduler cosine "
+}

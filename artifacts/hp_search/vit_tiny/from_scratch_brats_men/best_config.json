@@ -1,0 +1,10 @@
+{
+  "method": "scratch_vit_tiny",
+  "lr": 3e-05,
+  "weight_decay": 3e-05,
+  "loss_fn": "ce",
+  "lr_scheduler": "cosine",
+  "best_val_dice": 0.7954823970794678,
+  "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/vit_tiny/scratch/lr_3em05_wd_3em05_ce_cosine/best.ckpt",
+  "next_step": "Run finetune_brats_men_scratch_vit_tiny.py with --learning_rate 3e-05 --weight_decay 3e-05 --loss_fn ce --lr_scheduler cosine "
+}

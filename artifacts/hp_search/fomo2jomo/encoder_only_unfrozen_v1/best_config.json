@@ -1,0 +1,10 @@
+{
+  "method": "fomo2jomo_v1",
+  "lr": 0.0002,
+  "weight_decay": 1e-05,
+  "loss_fn": "dice_focal",
+  "lr_scheduler": "warmup_cosine",
+  "best_val_dice": 0.8243486881256104,
+  "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/fomo2jomo/encoder_only_unfrozen_v1/lr_2em04_wd_1em05_dice_focal_warmup_cosine/best.ckpt",
+  "next_step": "Run finetune_brats_men_fomo2jomo_v1.py with --learning_rate 2e-04 --weight_decay 1e-05 --loss_fn dice_focal --lr_scheduler warmup_cosine "
+}

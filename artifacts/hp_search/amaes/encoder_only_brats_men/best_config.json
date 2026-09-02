@@ -1,0 +1,10 @@
+{
+  "method": "encoder_only",
+  "lr": 0.0002,
+  "weight_decay": 3e-05,
+  "loss_fn": "dicece",
+  "lr_scheduler": "cosine",
+  "best_val_dice": 0.900646984577179,
+  "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/amaes/encoder_only/lr_2em04_wd_3em05_dicece_cosine/best.ckpt",
+  "next_step": "Run finetune_brats_men_encoder_only.py with --learning_rate 2e-04 --weight_decay 3e-05 --loss_fn dicece --lr_scheduler cosine "
+}

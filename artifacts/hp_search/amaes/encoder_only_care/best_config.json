@@ -1,0 +1,10 @@
+{
+  "method": "amaes_care",
+  "lr": 0.0001,
+  "weight_decay": 3e-05,
+  "loss_fn": "dice_focal",
+  "lr_scheduler": "cosine",
+  "best_val_dice": 0.9647670388221741,
+  "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/amaes/encoder_only_care/lr_1em04_wd_3em05_dice_focal_cosine/best.ckpt",
+  "next_step": "Run finetune_brats_men_amaes_care.py with --learning_rate 1e-04 --weight_decay 3e-05 --loss_fn dice_focal --lr_scheduler cosine "
+}

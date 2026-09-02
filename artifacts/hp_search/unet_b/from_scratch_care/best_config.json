@@ -1,0 +1,10 @@
+{
+  "method": "scratch_unet_b_care",
+  "lr": 0.0002,
+  "weight_decay": 1e-05,
+  "loss_fn": "ce",
+  "lr_scheduler": "warmup_cosine",
+  "best_val_dice": 0.9628019332885742,
+  "checkpoint": "/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/hp_search/unet_b/from_scratch_care/lr_2em04_wd_1em05_ce_warmup_cosine/best.ckpt",
+  "next_step": "Run finetune_brats_men_scratch_unet_b_care.py with --learning_rate 2e-04 --weight_decay 1e-05 --loss_fn ce --lr_scheduler warmup_cosine "
+}

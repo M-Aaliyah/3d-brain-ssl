@@ -1,0 +1,482 @@
+[
+  {
+    "idx": 0,
+    "lr": 0.0002,
+    "wd": 1e-05,
+    "loss_fn": "dicece",
+    "lr_scheduler": "cosine",
+    "run_tag": "lr_2em04_wd_1em05_dicece_cosine"
+  },
+  {
+    "idx": 1,
+    "lr": 0.0002,
+    "wd": 1e-05,
+    "loss_fn": "dicece",
+    "lr_scheduler": "warmup_cosine",
+    "run_tag": "lr_2em04_wd_1em05_dicece_warmup_cosine"
+  },
+  {
+    "idx": 2,
+    "lr": 0.0002,
+    "wd": 1e-05,
+    "loss_fn": "dicece",
+    "lr_scheduler": "cyclic",
+    "run_tag": "lr_2em04_wd_1em05_dicece_cyclic"
+  },
+  {
+    "idx": 3,
+    "lr": 0.0002,
+    "wd": 1e-05,
+    "loss_fn": "ce",
+    "lr_scheduler": "cosine",
+    "run_tag": "lr_2em04_wd_1em05_ce_cosine"
+  },
+  {
+    "idx": 4,
+    "lr": 0.0002,
+    "wd": 1e-05,
+    "loss_fn": "ce",
+    "lr_scheduler": "warmup_cosine",
+    "run_tag": "lr_2em04_wd_1em05_ce_warmup_cosine"
+  },
+  {
+    "idx": 5,
+    "lr": 0.0002,
+    "wd": 1e-05,
+    "loss_fn": "ce",
+    "lr_scheduler": "cyclic",
+    "run_tag": "lr_2em04_wd_1em05_ce_cyclic"
+  },
+  {
+    "idx": 6,
+    "lr": 0.0002,
+    "wd": 1e-05,
+    "loss_fn": "dice",
+    "lr_scheduler": "cosine",
+    "run_tag": "lr_2em04_wd_1em05_dice_cosine"
+  },
+  {
+    "idx": 7,
+    "lr": 0.0002,
+    "wd": 1e-05,
+    "loss_fn": "dice",
+    "lr_scheduler": "warmup_cosine",
+    "run_tag": "lr_2em04_wd_1em05_dice_warmup_cosine"
+  },
+  {
+    "idx": 8,
+    "lr": 0.0002,
+    "wd": 1e-05,
+    "loss_fn": "dice",
+    "lr_scheduler": "cyclic",
+    "run_tag": "lr_2em04_wd_1em05_dice_cyclic"
+  },
+  {
+    "idx": 9,
+    "lr": 0.0002,
+    "wd": 1e-05,
+    "loss_fn": "tversky_ce",
+    "lr_scheduler": "cosine",
+    "run_tag": "lr_2em04_wd_1em05_tversky_ce_cosine"
+  },
+  {
+    "idx": 10,
+    "lr": 0.0002,
+    "wd": 1e-05,
+    "loss_fn": "tversky_ce",
+    "lr_scheduler": "warmup_cosine",
+    "run_tag": "lr_2em04_wd_1em05_tversky_ce_warmup_cosine"
+  },
+  {
+    "idx": 11,
+    "lr": 0.0002,
+    "wd": 1e-05,
+    "loss_fn": "tversky_ce",
+    "lr_scheduler": "cyclic",
+    "run_tag": "lr_2em04_wd_1em05_tversky_ce_cyclic"
+  },
+  {
+    "idx": 12,
+    "lr": 0.0002,
+    "wd": 1e-05,
+    "loss_fn": "dice_focal",
+    "lr_scheduler": "cosine",
+    "run_tag": "lr_2em04_wd_1em05_dice_focal_cosine"
+  },
+  {
+    "idx": 13,
+    "lr": 0.0002,
+    "wd": 1e-05,
+    "loss_fn": "dice_focal",
+    "lr_scheduler": "warmup_cosine",
+    "run_tag": "lr_2em04_wd_1em05_dice_focal_warmup_cosine"
+  },
+  {
+    "idx": 14,
+    "lr": 0.0002,
+    "wd": 1e-05,
+    "loss_fn": "dice_focal",
+    "lr_scheduler": "cyclic",
+    "run_tag": "lr_2em04_wd_1em05_dice_focal_cyclic"
+  },
+  {
+    "idx": 15,
+    "lr": 0.0002,
+    "wd": 3e-05,
+    "loss_fn": "dicece",
+    "lr_scheduler": "cosine",
+    "run_tag": "lr_2em04_wd_3em05_dicece_cosine"
+  },
+  {
+    "idx": 16,
+    "lr": 0.0002,
+    "wd": 3e-05,
+    "loss_fn": "dicece",
+    "lr_scheduler": "warmup_cosine",
+    "run_tag": "lr_2em04_wd_3em05_dicece_warmup_cosine"
+  },
+  {
+    "idx": 17,
+    "lr": 0.0002,
+    "wd": 3e-05,
+    "loss_fn": "dicece",
+    "lr_scheduler": "cyclic",
+    "run_tag": "lr_2em04_wd_3em05_dicece_cyclic"
+  },
+  {
+    "idx": 18,
+    "lr": 0.0002,
+    "wd": 3e-05,
+    "loss_fn": "ce",
+    "lr_scheduler": "cosine",
+    "run_tag": "lr_2em04_wd_3em05_ce_cosine"
+  },
+  {
+    "idx": 19,
+    "lr": 0.0002,
+    "wd": 3e-05,
+    "loss_fn": "ce",
+    "lr_scheduler": "warmup_cosine",
+    "run_tag": "lr_2em04_wd_3em05_ce_warmup_cosine"
+  },
+  {
+    "idx": 20,
+    "lr": 0.0002,
+    "wd": 3e-05,
+    "loss_fn": "ce",
+    "lr_scheduler": "cyclic",
+    "run_tag": "lr_2em04_wd_3em05_ce_cyclic"
+  },
+  {
+    "idx": 21,
+    "lr": 0.0002,
+    "wd": 3e-05,
+    "loss_fn": "dice",
+    "lr_scheduler": "cosine",
+    "run_tag": "lr_2em04_wd_3em05_dice_cosine"
+  },
+  {
+    "idx": 22,
+    "lr": 0.0002,
+    "wd": 3e-05,
+    "loss_fn": "dice",
+    "lr_scheduler": "warmup_cosine",
+    "run_tag": "lr_2em04_wd_3em05_dice_warmup_cosine"
+  },
+  {
+    "idx": 23,
+    "lr": 0.0002,
+    "wd": 3e-05,
+    "loss_fn": "dice",
+    "lr_scheduler": "cyclic",
+    "run_tag": "lr_2em04_wd_3em05_dice_cyclic"
+  },
+  {
+    "idx": 24,
+    "lr": 0.0002,
+    "wd": 3e-05,
+    "loss_fn": "tversky_ce",
+    "lr_scheduler": "cosine",
+    "run_tag": "lr_2em04_wd_3em05_tversky_ce_cosine"
+  },
+  {
+    "idx": 25,
+    "lr": 0.0002,
+    "wd": 3e-05,
+    "loss_fn": "tversky_ce",
+    "lr_scheduler": "warmup_cosine",
+    "run_tag": "lr_2em04_wd_3em05_tversky_ce_warmup_cosine"
+  },
+  {
+    "idx": 26,
+    "lr": 0.0002,
+    "wd": 3e-05,
+    "loss_fn": "tversky_ce",
+    "lr_scheduler": "cyclic",
+    "run_tag": "lr_2em04_wd_3em05_tversky_ce_cyclic"
+  },
+  {
+    "idx": 27,
+    "lr": 0.0002,
+    "wd": 3e-05,
+    "loss_fn": "dice_focal",
+    "lr_scheduler": "cosine",
+    "run_tag": "lr_2em04_wd_3em05_dice_focal_cosine"
+  },
+  {
+    "idx": 28,
+    "lr": 0.0002,
+    "wd": 3e-05,
+    "loss_fn": "dice_focal",
+    "lr_scheduler": "warmup_cosine",
+    "run_tag": "lr_2em04_wd_3em05_dice_focal_warmup_cosine"
+  },
+  {
+    "idx": 29,
+    "lr": 0.0002,
+    "wd": 3e-05,
+    "loss_fn": "dice_focal",
+    "lr_scheduler": "cyclic",
+    "run_tag": "lr_2em04_wd_3em05_dice_focal_cyclic"
+  },
+  {
+    "idx": 30,
+    "lr": 0.0001,
+    "wd": 1e-05,
+    "loss_fn": "dicece",
+    "lr_scheduler": "cosine",
+    "run_tag": "lr_1em04_wd_1em05_dicece_cosine"
+  },
+  {
+    "idx": 31,
+    "lr": 0.0001,
+    "wd": 1e-05,
+    "loss_fn": "dicece",
+    "lr_scheduler": "warmup_cosine",
+    "run_tag": "lr_1em04_wd_1em05_dicece_warmup_cosine"
+  },
+  {
+    "idx": 32,
+    "lr": 0.0001,
+    "wd": 1e-05,
+    "loss_fn": "dicece",
+    "lr_scheduler": "cyclic",
+    "run_tag": "lr_1em04_wd_1em05_dicece_cyclic"
+  },
+  {
+    "idx": 33,
+    "lr": 0.0001,
+    "wd": 1e-05,
+    "loss_fn": "ce",
+    "lr_scheduler": "cosine",
+    "run_tag": "lr_1em04_wd_1em05_ce_cosine"
+  },
+  {
+    "idx": 34,
+    "lr": 0.0001,
+    "wd": 1e-05,
+    "loss_fn": "ce",
+    "lr_scheduler": "warmup_cosine",
+    "run_tag": "lr_1em04_wd_1em05_ce_warmup_cosine"
+  },
+  {
+    "idx": 35,
+    "lr": 0.0001,
+    "wd": 1e-05,
+    "loss_fn": "ce",
+    "lr_scheduler": "cyclic",
+    "run_tag": "lr_1em04_wd_1em05_ce_cyclic"
+  },
+  {
+    "idx": 36,
+    "lr": 0.0001,
+    "wd": 1e-05,
+    "loss_fn": "dice",
+    "lr_scheduler": "cosine",
+    "run_tag": "lr_1em04_wd_1em05_dice_cosine"
+  },
+  {
+    "idx": 37,
+    "lr": 0.0001,
+    "wd": 1e-05,
+    "loss_fn": "dice",
+    "lr_scheduler": "warmup_cosine",
+    "run_tag": "lr_1em04_wd_1em05_dice_warmup_cosine"
+  },
+  {
+    "idx": 38,
+    "lr": 0.0001,
+    "wd": 1e-05,
+    "loss_fn": "dice",
+    "lr_scheduler": "cyclic",
+    "run_tag": "lr_1em04_wd_1em05_dice_cyclic"
+  },
+  {
+    "idx": 39,
+    "lr": 0.0001,
+    "wd": 1e-05,
+    "loss_fn": "tversky_ce",
+    "lr_scheduler": "cosine",
+    "run_tag": "lr_1em04_wd_1em05_tversky_ce_cosine"
+  },
+  {
+    "idx": 40,
+    "lr": 0.0001,
+    "wd": 1e-05,
+    "loss_fn": "tversky_ce",
+    "lr_scheduler": "warmup_cosine",
+    "run_tag": "lr_1em04_wd_1em05_tversky_ce_warmup_cosine"
+  },
+  {
+    "idx": 41,
+    "lr": 0.0001,
+    "wd": 1e-05,
+    "loss_fn": "tversky_ce",
+    "lr_scheduler": "cyclic",
+    "run_tag": "lr_1em04_wd_1em05_tversky_ce_cyclic"
+  },
+  {
+    "idx": 42,
+    "lr": 0.0001,
+    "wd": 1e-05,
+    "loss_fn": "dice_focal",
+    "lr_scheduler": "cosine",
+    "run_tag": "lr_1em04_wd_1em05_dice_focal_cosine"
+  },
+  {
+    "idx": 43,
+    "lr": 0.0001,
+    "wd": 1e-05,
+    "loss_fn": "dice_focal",
+    "lr_scheduler": "warmup_cosine",
+    "run_tag": "lr_1em04_wd_1em05_dice_focal_warmup_cosine"
+  },
+  {
+    "idx": 44,
+    "lr": 0.0001,
+    "wd": 1e-05,
+    "loss_fn": "dice_focal",
+    "lr_scheduler": "cyclic",
+    "run_tag": "lr_1em04_wd_1em05_dice_focal_cyclic"
+  },
+  {
+    "idx": 45,
+    "lr": 0.0001,
+    "wd": 3e-05,
+    "loss_fn": "dicece",
+    "lr_scheduler": "cosine",
+    "run_tag": "lr_1em04_wd_3em05_dicece_cosine"
+  },
+  {
+    "idx": 46,
+    "lr": 0.0001,
+    "wd": 3e-05,
+    "loss_fn": "dicece",
+    "lr_scheduler": "warmup_cosine",
+    "run_tag": "lr_1em04_wd_3em05_dicece_warmup_cosine"
+  },
+  {
+    "idx": 47,
+    "lr": 0.0001,
+    "wd": 3e-05,
+    "loss_fn": "dicece",
+    "lr_scheduler": "cyclic",
+    "run_tag": "lr_1em04_wd_3em05_dicece_cyclic"
+  },
+  {
+    "idx": 48,
+    "lr": 0.0001,
+    "wd": 3e-05,
+    "loss_fn": "ce",
+    "lr_scheduler": "cosine",
+    "run_tag": "lr_1em04_wd_3em05_ce_cosine"
+  },
+  {
+    "idx": 49,
+    "lr": 0.0001,
+    "wd": 3e-05,
+    "loss_fn": "ce",
+    "lr_scheduler": "warmup_cosine",
+    "run_tag": "lr_1em04_wd_3em05_ce_warmup_cosine"
+  },
+  {
+    "idx": 50,
+    "lr": 0.0001,
+    "wd": 3e-05,
+    "loss_fn": "ce",
+    "lr_scheduler": "cyclic",
+    "run_tag": "lr_1em04_wd_3em05_ce_cyclic"
+  },
+  {
+    "idx": 51,
+    "lr": 0.0001,
+    "wd": 3e-05,
+    "loss_fn": "dice",
+    "lr_scheduler": "cosine",
+    "run_tag": "lr_1em04_wd_3em05_dice_cosine"
+  },
+  {
+    "idx": 52,
+    "lr": 0.0001,
+    "wd": 3e-05,
+    "loss_fn": "dice",
+    "lr_scheduler": "warmup_cosine",
+    "run_tag": "lr_1em04_wd_3em05_dice_warmup_cosine"
+  },
+  {
+    "idx": 53,
+    "lr": 0.0001,
+    "wd": 3e-05,
+    "loss_fn": "dice",
+    "lr_scheduler": "cyclic",
+    "run_tag": "lr_1em04_wd_3em05_dice_cyclic"
+  },
+  {
+    "idx": 54,
+    "lr": 0.0001,
+    "wd": 3e-05,
+    "loss_fn": "tversky_ce",
+    "lr_scheduler": "cosine",
+    "run_tag": "lr_1em04_wd_3em05_tversky_ce_cosine"
+  },
+  {
+    "idx": 55,
+    "lr": 0.0001,
+    "wd": 3e-05,
+    "loss_fn": "tversky_ce",
+    "lr_scheduler": "warmup_cosine",
+    "run_tag": "lr_1em04_wd_3em05_tversky_ce_warmup_cosine"
+  },
+  {
+    "idx": 56,
+    "lr": 0.0001,
+    "wd": 3e-05,
+    "loss_fn": "tversky_ce",
+    "lr_scheduler": "cyclic",
+    "run_tag": "lr_1em04_wd_3em05_tversky_ce_cyclic"
+  },
+  {
+    "idx": 57,
+    "lr": 0.0001,
+    "wd": 3e-05,
+    "loss_fn": "dice_focal",
+    "lr_scheduler": "cosine",
+    "run_tag": "lr_1em04_wd_3em05_dice_focal_cosine"
+  },
+  {
+    "idx": 58,
+    "lr": 0.0001,
+    "wd": 3e-05,
+    "loss_fn": "dice_focal",
+    "lr_scheduler": "warmup_cosine",
+    "run_tag": "lr_1em04_wd_3em05_dice_focal_warmup_cosine"
+  },
+  {
+    "idx": 59,
+    "lr": 0.0001,
+    "wd": 3e-05,
+    "loss_fn": "dice_focal",
+    "lr_scheduler": "cyclic",
+    "run_tag": "lr_1em04_wd_3em05_dice_focal_cyclic"
+  }
+]
