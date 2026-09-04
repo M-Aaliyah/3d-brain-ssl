@@ -47,7 +47,7 @@ echo "=== scratch unet_b CARE HP | array task ${SLURM_ARRAY_TASK_ID}/59 ==="
 hostname && printf '%(%Y-%m-%d %H:%M:%S)T\n' -1
 nvidia-smi
 
-python "$REPO/src/hp_search/hp_search_amaes.py" \
+python "$REPO/src/hp_search/hp_search_unetb.py" \
   --dataset         care \
   --data_dir        "$CARE_DATA" \
   --save_dir        "$REPO/artifacts/hp_search/unet_b/from_scratch_care" \

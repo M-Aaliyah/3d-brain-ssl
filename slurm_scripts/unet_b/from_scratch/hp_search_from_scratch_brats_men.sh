@@ -34,7 +34,7 @@ mkdir -p "$WANDB_DIR" \
 echo "=== scratch unet_b HP | array task ${SLURM_ARRAY_TASK_ID}/59 ==="
 hostname && printf '%(%Y-%m-%d %H:%M:%S)T\n' -1
 nvidia-smi
-python "$REPO/src/hp_search/hp_search_amaes.py" \
+python "$REPO/src/hp_search/hp_search_unetb.py" \
     --data_dir        "$REPO/data/brats_men_yucca_preprocessed" \
     --save_dir        "$REPO/artifacts/hp_search/unet_b/scratch" \
     --splits_json     "$REPO/artifacts/splits/brats_men_splits.json" \

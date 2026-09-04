@@ -57,7 +57,7 @@ nvidia-smi
 
 ls -lh "$PRETRAINED_CKPT" || { echo "ERROR: ckpt not found"; exit 1; }
 
-python "$REPO/src/hp_search/hp_search_amaes.py" \
+python "$REPO/src/hp_search/hp_search_unetb.py" \
     --dataset         care \
     --data_dir        "$CARE_DATA" \
     --save_dir        "$REPO/artifacts/hp_search/amaes/encoder_only_care" \

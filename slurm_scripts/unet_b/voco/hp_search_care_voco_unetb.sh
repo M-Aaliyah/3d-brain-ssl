@@ -10,7 +10,7 @@
 
 # VoCo-UNetB HP search on CARE-Whole Heart, using the Cardiac60k-pretrained
 # checkpoint. Same grid and protocol as the cardiac AMAES and from-scratch
-# sweeps. Uses hp_search_amaes.py, which detects the VoCo checkpoint structure
+# sweeps. Uses hp_search_unetb.py, which detects the VoCo checkpoint structure
 # and remaps student.encoder.* -> model.encoder.*. Unlike the brain
 # experiments, both pretraining and downstream data are single-channel, so the
 # input convolution transfers directly rather than being reinitialised.
@@ -52,7 +52,7 @@ nvidia-smi
 
 ls -lh "$PRETRAINED_CKPT" || { echo "ERROR: ckpt not found"; exit 1; }
 
-python "$REPO/src/hp_search/hp_search_amaes.py" \
+python "$REPO/src/hp_search/hp_search_unetb.py" \
   --dataset         care \
   --data_dir        "$CARE_DATA" \
   --save_dir        "$REPO/artifacts/hp_search/voco_unetb/$RUN_TAG" \

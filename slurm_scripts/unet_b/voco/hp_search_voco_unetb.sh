@@ -8,9 +8,9 @@
 #SBATCH --job-name=hp_voco_unetb
 #SBATCH --array=0-59%10
 # VoCo-UNetB HP search — same grid/protocol as AMAES, VoCo-unet_b-pretrained ckpt.
-# Uses hp_search_amaes.py: load_pretrained_weights remaps student.encoder.* ->
+# Uses hp_search_unetb.py: load_pretrained_weights remaps student.encoder.* ->
 # model.encoder.*, transfer_weights copies 39/82, in_conv (1->4ch) re-inits.
-# NB: hp_search_amaes.py hardcodes wandb name/tags "amaes" — cosmetic; the
+# NB: hp_search_unetb.py hardcodes wandb name/tags "unetb" — cosmetic; the
 # artifacts/hp_search/voco_unetb/ dir is the real identifier.
 # After all tasks finish:
 #   python src/finetuning/collect_hp_results.py \
@@ -38,7 +38,7 @@ echo "=== VoCo-UNetB HP | array task ${SLURM_ARRAY_TASK_ID}/59 ==="
 hostname && printf '%(%Y-%m-%d %H:%M:%S)T\n' -1
 nvidia-smi
 ls -lh "$PRETRAINED_CKPT" || { echo "ERROR: ckpt not found"; exit 1; }
-python "$REPO/src/hp_search/hp_search_amaes.py" \
+python "$REPO/src/hp_search/hp_search_unetb.py" \
     --data_dir        "$REPO/data/brats_men_yucca_preprocessed" \
     --save_dir        "$REPO/artifacts/hp_search/voco_unetb/$RUN_TAG" \
     --splits_json     "$REPO/artifacts/splits/brats_men_splits.json" \
