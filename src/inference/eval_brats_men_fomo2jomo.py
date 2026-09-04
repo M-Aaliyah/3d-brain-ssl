@@ -4,33 +4,20 @@ Inference and evaluation of FOMO2JOMO finetuned on the BraTS-MEN test set.
 
 Data is already preprocessed (.npy + .pkl from preprocess_brats_men_yucca.py).
 
-  .npy shape: (5, D, H, W)
-  Channels 0-3 are the four BraTS modalities.
-  Channel 4 is the segmentation label.
-
-  .pkl key 'crop_to_nonzero' = [[x0,x1], [y0,y1], [z0,z1]]
-  This is the bounding box saved by preprocess_bratsmen_yucca.py after
-  cropping the background. x1, y1, and z1 are exclusive-end indices.
+.npy shape: (5, D, H, W)
+Channels 0-3 are the four BraTS modalities.
+Channel 4 is the segmentation label.
 
 Pipeline:
   1. Load preprocessed .npy (shape 5,D,H,W): channels 0-3 are modalities,
      and channel 4 is the segmentation label.
-  2. Run mmunetvae sliding window via model.model.predict().
+  2. Run mmunetvae sliding window inference
   3. Apply keep_largest_component postprocessing per class.
-  4. Unpad prediction and GT from cropped space to the original
-     240×240×155 space. This mirrors preprocess_bratsmen_yucca.py
-     crop_to_box exactly:
-       out[bbox[0][0]:bbox[0][1], bbox[1][0]:bbox[1][1],
-           bbox[2][0]:bbox[2][1]]
-     This enables direct metric comparison with nnUNet in the original
-     image space.
-  5. Save as .nii.gz using affine=np.eye(4), giving 1mm isotropic spacing
-     for BraTS HD95.
+  4. Unpad prediction and GT from cropped space to the original space.
+  5. Save as .nii.gz giving 1mm isotropic spacing for BraTS HD95.
   6. Call evaluate_brats_men.py with --pred_dir, --gt_dir, and --output_dir.
      This runs get_LesionWiseResults(challenge_name='BraTS-MEN'), the same
      metric used for nnUNet.
-
-All BraTS-MEN cases are 240×240×155.
 """
 
 import os
@@ -55,7 +42,6 @@ for p in [SRC_ROOT, REPO_ROOT]:
 
 from models.fomo2jomo_supervised_seg import FOMO2JOMOSegModel
 
-
 BRATS_MEN_ORIGINAL_SIZE = (240, 240, 155)
 
 
@@ -73,23 +59,18 @@ def load_split_cases(splits_json: str, split: str) -> list:
 
 def unpad_to_original(pred: np.ndarray, pkl_path: str) -> np.ndarray:
     """
-    Place cropped prediction back into the original 240×240×155 image space.
+    Place cropped prediction back into the original image space.
 
-    Mirrors preprocess_bratsmen_yucca.py crop_to_box exactly:
-      crop_to_box: vol[bbox[0][0]:bbox[0][1], bbox[1][0]:bbox[1][1],
-                       bbox[2][0]:bbox[2][1]]
-
-    bbox format: [[x0,x1], [y0,y1], [z0,z1]]
-    These are direct exclusive-end slice indices.
+    Mirrors preprocess_bratsmen_yucca.py crop_to_box.
     """
     props = load_pickle(pkl_path)
-    bbox = props["crop_to_nonzero"] # [[x0,x1], [y0,y1], [z0,z1]]
+    bbox = props["crop_to_nonzero"]
 
     out = np.zeros(BRATS_MEN_ORIGINAL_SIZE, dtype=pred.dtype)
     out[
-        bbox[0][0]:bbox[0][1],
-        bbox[1][0]:bbox[1][1],
-        bbox[2][0]:bbox[2][1],
+        bbox[0][0] : bbox[0][1],
+        bbox[1][0] : bbox[1][1],
+        bbox[2][0] : bbox[2][1],
     ] = pred
     return out
 
@@ -109,9 +90,16 @@ def keep_largest_component(pred: np.ndarray) -> np.ndarray:
     return out
 
 
-def run_inference(model, case_id: str, data_dir: str, pred_dir: str,
-                  gt_dir: str, patch_size: tuple, overlap: float,
-                  device: torch.device):
+def run_inference(
+    model,
+    case_id: str,
+    data_dir: str,
+    pred_dir: str,
+    gt_dir: str,
+    patch_size: tuple,
+    overlap: float,
+    device: torch.device,
+):
     npy_path = os.path.join(data_dir, case_id + ".npy")
     pkl_path = os.path.join(data_dir, case_id + ".pkl")
 
@@ -135,7 +123,7 @@ def run_inference(model, case_id: str, data_dir: str, pred_dir: str,
     pred = torch.argmax(logits[0], dim=0).cpu().numpy().astype(np.uint8)
     pred = keep_largest_component(pred)
 
-    # Unpad pred and GT to the original 240×240×155 space for evaluation
+    # Unpad pred and GT to the original space for evaluation
     pred = unpad_to_original(pred, pkl_path)
     label = unpad_to_original(label.astype(np.uint8), pkl_path)
 
@@ -196,7 +184,7 @@ def main():
     for case_id in tqdm(case_ids, desc="Inference"):
         out_path = os.path.join(pred_dir, case_id + ".nii.gz")
         if os.path.exists(out_path):
-            continue # Resume-safe
+            continue
         run_inference(
             model=model,
             case_id=case_id,

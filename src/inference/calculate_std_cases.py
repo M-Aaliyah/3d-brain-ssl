@@ -25,29 +25,32 @@ Usage examples:
         --output     artifacts/results/fomo2jomo/from_scratch_brats_men/fomo2jomo_scratch_bratsmen_std_cases.log
 
 """
+
 import argparse
 import pandas as pd
 from pathlib import Path
 from datetime import datetime
 
-
 METRICS = {
     "LesionWise Dice": "LesionWise_Score_Dice",
     "LesionWise HD95": "LesionWise_Score_HD95",
-    "Legacy Dice":     "Legacy_Dice",
-    "Legacy HD95":     "Legacy_HD95",
+    "Legacy Dice": "Legacy_Dice",
+    "Legacy HD95": "Legacy_HD95",
 }
 LABELS = ["ET", "TC", "WT"]
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--csv",    type=str, required=True,
-                        help="Path to brats_men_metrics.csv")
-    parser.add_argument("--model",  type=str, required=True,
-                        help="Model name for the log header")
-    parser.add_argument("--output", type=str, required=True,
-                        help="Path to write the summary log")
+    parser.add_argument(
+        "--csv", type=str, required=True, help="Path to brats_men_metrics.csv"
+    )
+    parser.add_argument(
+        "--model", type=str, required=True, help="Model name for the log header"
+    )
+    parser.add_argument(
+        "--output", type=str, required=True, help="Path to write the summary log"
+    )
     args = parser.parse_args()
 
     df = pd.read_csv(args.csv)
@@ -64,7 +67,7 @@ def main():
         lines.append(f"\n{label}")
         for metric_name, col in METRICS.items():
             mean = sub[col].mean()
-            std  = sub[col].std()
+            std = sub[col].std()
             lines.append(f"  {metric_name:20s}: {mean:.3f} ± {std:.3f}")
 
     output = "\n".join(lines)
