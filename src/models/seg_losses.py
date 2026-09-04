@@ -1,11 +1,11 @@
 """
-Segmentation loss functions for BraTS-MEN finetuning.
+Segmentation loss functions for finetuning.
 
 All losses expect:
   logits: (B, C, D, H, W) raw network output, C=4 for BraTS-MEN
   targets: (B, 1, D, H, W) or (B, D, H, W) long class indices
 
-Available via build_loss(name):
+Use with build_loss(name):
   "dicece" DiceCE is Dice + CrossEntropy. nnUNet standard.
   "ce" CrossEntropy only. Baseline; does not handle imbalance.
   "dice" Soft Dice, background ignored. Most directly motivated
@@ -47,9 +47,7 @@ class SoftDiceLoss(nn.Module):
         targets = targets.squeeze(1).long()
         probs = F.softmax(logits, dim=1)
         num_classes = probs.shape[1]
-        targets_one_hot = (
-            F.one_hot(targets, num_classes).permute(0, 4, 1, 2, 3).float()
-        )
+        targets_one_hot = F.one_hot(targets, num_classes).permute(0, 4, 1, 2, 3).float()
 
         dice_sum = torch.tensor(0.0, device=probs.device)
         n_fg = 0
@@ -58,9 +56,7 @@ class SoftDiceLoss(nn.Module):
             t = targets_one_hot[:, c]
             intersection = (p * t).sum()
             denom = p.sum() + t.sum()
-            dice_c = (2.0 * intersection + self.smooth) / (
-                denom + self.smooth
-            )
+            dice_c = (2.0 * intersection + self.smooth) / (denom + self.smooth)
             dice_sum = dice_sum + dice_c
             n_fg += 1
 
@@ -98,9 +94,7 @@ class TverskyCrossEntropyLoss(nn.Module):
 
         probs = F.softmax(logits, dim=1)
         num_classes = probs.shape[1]
-        targets_one_hot = (
-            F.one_hot(targets, num_classes).permute(0, 4, 1, 2, 3).float()
-        )
+        targets_one_hot = F.one_hot(targets, num_classes).permute(0, 4, 1, 2, 3).float()
 
         # Only compute Tversky on patches containing foreground
         fg_mask = targets_one_hot[:, 1:].sum(dim=(1, 2, 3, 4)) > 0

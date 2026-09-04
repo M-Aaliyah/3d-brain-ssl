@@ -1,4 +1,4 @@
-"""From the fomo25 baseline codebase."""
+"""From the fomo25 baseline codebase: https://github.com/fomo25/baseline-codebase/tree/main"""
 from typing import Optional, Union
 import torch.nn as nn
 from models.networks.unet import light_weight_decoder, standard_decoder
