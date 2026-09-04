@@ -1,4 +1,4 @@
-"""From the fomo25 baseline codebase."""
+"""From the fomo25 baseline codebase: https://github.com/fomo25/baseline-codebase/tree/main"""
 from curses import meta
 import torchvision
 import numpy as np

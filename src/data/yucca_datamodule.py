@@ -9,7 +9,6 @@ from batchgenerators.utilities.file_and_folder_operations import join
 from yucca.pipeline.configuration.split_data import SplitConfig
 from yucca.modules.data.datasets.YuccaDataset import YuccaTestDataset
 from yucca.modules.data.samplers import InfiniteRandomSampler
-from monai.data import pad_list_data_collate
 
 from yucca.modules.data.data_modules.YuccaDataModule import YuccaDataModule
 from data.yucca_dataset import ModYuccaTrainDataset
@@ -77,7 +76,7 @@ class ModYuccaDataModule(YuccaDataModule):
                 allow_missing_modalities=self.allow_missing_modalities,
                 p_oversample_foreground=self.p_oversample_foreground,
                 crop=True,
-            )  # At training we crop, it is ok.
+            )
 
             self.val_dataset = self.train_dataset_class(
                 self.val_samples,
@@ -86,8 +85,8 @@ class ModYuccaDataModule(YuccaDataModule):
                 task_type=self.task_type,
                 allow_missing_modalities=self.allow_missing_modalities,
                 p_oversample_foreground=self.p_oversample_foreground,
-                crop=False,
-            ) # At validation we don't crop! we will have the sliding window.
+                crop=True,
+            )
 
         if stage == "predict":
             assert self.pred_data_dir is not None, "`pred_data_dir` is required in inference"
@@ -104,17 +103,12 @@ class ModYuccaDataModule(YuccaDataModule):
             )
 
     def val_dataloader(self):
-        # Use 1 in the case of segementation to compute the dice score properly
-        # batch_size = 1 if self.task_type == "segmentation" else self.batch_size
-        batch_size = 1  # We will always evaluate case per case using a sliding window over the patches
-        collate_fn = pad_list_data_collate  # pads to the largest shape in the batch
         sampler = self.val_sampler(self.val_dataset) if self.val_sampler is not None else None
         return DataLoader(
             self.val_dataset,
-            num_workers=self.val_num_workers,            
-            batch_size=batch_size,
+            num_workers=self.val_num_workers,
+            batch_size=self.batch_size,
             pin_memory=torch.cuda.is_available(),
             sampler=sampler,
-            collate_fn=collate_fn,
             drop_last=True,
         )

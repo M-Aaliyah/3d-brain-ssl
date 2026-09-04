@@ -30,7 +30,6 @@ from pathlib import Path
 
 from tqdm import tqdm
 
-
 MODALITY_MAP = {
     "t1n": "0000",
     "t1c": "0001",
@@ -48,14 +47,10 @@ def find_modality_file(case_dir, keyword):
     matches = sorted(case_dir.glob(f"*{keyword}*.nii.gz"))
 
     if len(matches) == 0:
-        raise FileNotFoundError(
-            f"Missing modality '{keyword}' in {case_dir}"
-        )
+        raise FileNotFoundError(f"Missing modality '{keyword}' in {case_dir}")
 
     if len(matches) > 1:
-        raise RuntimeError(
-            f"Multiple files found for '{keyword}' in {case_dir}"
-        )
+        raise RuntimeError(f"Multiple files found for '{keyword}' in {case_dir}")
 
     return matches[0]
 
@@ -64,14 +59,10 @@ def find_segmentation_file(case_dir):
     matches = sorted(case_dir.glob("*seg*.nii.gz"))
 
     if len(matches) == 0:
-        raise FileNotFoundError(
-            f"Missing segmentation in {case_dir}"
-        )
+        raise FileNotFoundError(f"Missing segmentation in {case_dir}")
 
     if len(matches) > 1:
-        raise RuntimeError(
-            f"Multiple segmentation files found in {case_dir}"
-        )
+        raise RuntimeError(f"Multiple segmentation files found in {case_dir}")
 
     return matches[0]
 
@@ -82,9 +73,7 @@ def copy_case(case_id, source_dir, imagesTr, labelsTr):
     for modality_name, modality_idx in MODALITY_MAP.items():
         src = find_modality_file(case_dir, modality_name)
 
-        dst = imagesTr / (
-            f"{case_id}_{modality_idx}.nii.gz"
-        )
+        dst = imagesTr / (f"{case_id}_{modality_idx}.nii.gz")
 
         shutil.copy2(src, dst)
 
@@ -125,14 +114,9 @@ def main(args):
     train_cases = splits["train"]
     val_cases = splits["val"]
 
-    all_training_cases = (
-        train_cases + val_cases
-    )
+    all_training_cases = train_cases + val_cases
 
-    dataset_dir = (
-        Path(args.nnunet_raw)
-        / "Dataset001_BraTSMEN"
-    )
+    dataset_dir = Path(args.nnunet_raw) / "Dataset001_BraTSMEN"
 
     imagesTr = dataset_dir / "imagesTr"
     labelsTr = dataset_dir / "labelsTr"
@@ -161,15 +145,11 @@ def main(args):
 
     create_dataset_json(
         dataset_dir=dataset_dir,
-        num_training_cases=len(
-            all_training_cases
-        ),
+        num_training_cases=len(all_training_cases),
     )
 
     print("\nDone.")
-    print(
-        f"\nDataset written to:\n{dataset_dir}"
-    )
+    print(f"\nDataset written to:\n{dataset_dir}")
 
 
 if __name__ == "__main__":

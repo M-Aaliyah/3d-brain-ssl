@@ -1,7 +1,8 @@
 """
 Create reproducible BraTS-MEN patient-level train/val/test splits.
 
-This script performs patient-level splitting to prevent data leakage of scans from the same patient across splits.
+This script performs patient-level splitting to prevent data leakage of scans from the same patient 
+across splits.
 
 Example:
     BraTS-MEN-00074-000
@@ -10,8 +11,6 @@ Example:
 
 All belong to patient:
     BraTS-MEN-00074
-
-These should stay in the same split.
 
 This script:
 1. Scans BraTS-MEN TrainData
@@ -38,7 +37,6 @@ from pathlib import Path
 from collections import defaultdict
 
 import pandas as pd
-
 
 REQUIRED_MODALITIES = {
     "t1n": "t1n",
@@ -171,9 +169,7 @@ def create_splits(
     print(f"Invalid cases : {len(invalid_cases)}")
 
     if len(invalid_cases) > 0:
-        invalid_df = pd.DataFrame({
-            "invalid_case_id": invalid_cases
-        })
+        invalid_df = pd.DataFrame({"invalid_case_id": invalid_cases})
         invalid_df.to_csv(
             output_dir / "invalid_cases.csv",
             index=False,
@@ -197,13 +193,9 @@ def create_splits(
 
     train_patient_ids = patient_ids[:n_train_patients]
 
-    val_patient_ids = patient_ids[
-        n_train_patients:n_train_patients + n_val_patients
-    ]
+    val_patient_ids = patient_ids[n_train_patients : n_train_patients + n_val_patients]
 
-    test_patient_ids = patient_ids[
-        n_train_patients + n_val_patients:
-    ]
+    test_patient_ids = patient_ids[n_train_patients + n_val_patients :]
 
     train_cases = []
     val_cases = []
@@ -273,9 +265,7 @@ def create_splits(
 def save_split_dataframe(cases, output_dir, split_name):
     df = pd.DataFrame(cases)
 
-    df = df.sort_values(
-        by=["patient_id", "session_id"]
-    )
+    df = df.sort_values(by=["patient_id", "session_id"])
 
     csv_path = output_dir / f"{split_name}.csv"
     xlsx_path = output_dir / f"{split_name}.xlsx"
@@ -330,14 +320,9 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
 
-    total = (
-        args.train_ratio
-        + args.val_ratio
-        + args.test_ratio
-    )
+    total = args.train_ratio + args.val_ratio + args.test_ratio
 
-    assert abs(total - 1.0) < 1e-6, \
-        "train/val/test ratios must sum to 1."
+    assert abs(total - 1.0) < 1e-6, "train/val/test ratios must sum to 1."
 
     create_splits(
         data_dir=args.data_dir,

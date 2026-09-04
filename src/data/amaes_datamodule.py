@@ -1,4 +1,4 @@
-"""From the fomo25 baseline codebase."""
+"""From the fomo25 baseline codebase: https://github.com/fomo25/baseline-codebase/tree/main"""
 import lightning as pl
 from torchvision.transforms import Compose
 import logging

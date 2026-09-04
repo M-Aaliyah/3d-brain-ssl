@@ -1,3 +1,12 @@
+"""
+Adapted from https://github.com/jbanusco/fomo25/blob/master/src/data/datamodule.py
+
+Changes made: Added subject_oversample argument to PretrainDataModule and 
+pretrain_fomo60k_fomo2jomo.py to allow for repeated sampling of subjects per epoch. This is useful 
+for ensuring that the number of steps per epoch matches volume-sampled methods, while still allowing 
+for different scan pairs to be drawn due to re-randomisation of session and scan selection in the 
+dataset's __getitem__ method.
+"""
 import lightning as pl
 from torchvision.transforms import Compose
 import logging
@@ -22,6 +31,7 @@ class PretrainDataModule(pl.LightningDataModule):
         train_data_dir: str,
         per_subject = False,
         data_dict = None,
+        subject_oversample: int = 1,
         train_sampler: Optional[Sampler] = None,
         val_sampler: Optional[Sampler] = None,
         composed_train_transforms: Optional[Compose] = None,
@@ -38,6 +48,7 @@ class PretrainDataModule(pl.LightningDataModule):
         self.split_idx = split_idx
         self.splits_config = splits_config
         self.train_data_dir = train_data_dir
+        self.subject_oversample = subject_oversample
 
         self.composed_train_transforms = composed_train_transforms
         self.composed_val_transforms = composed_val_transforms
@@ -69,6 +80,18 @@ class PretrainDataModule(pl.LightningDataModule):
         assert self.splits_config is not None
 
         self.train_samples = self.splits_config.train(self.split_idx)
+        if self.subject_oversample > 1:
+            # Repeat the subject index list so that one epoch performs
+            # subject_oversample draws per subject. Session and scan
+            # selection are re-randomised inside PretrainDataset.__getitem__,
+            # so repeated visits yield different scan pairs rather than
+            # duplicated items. Validation is left unrepeated.
+            n_before = len(self.train_samples)
+            self.train_samples = self.train_samples * self.subject_oversample
+            logging.info(
+                f"subject_oversample={self.subject_oversample}: "
+                f"{n_before} subjects -> {len(self.train_samples)} draws/epoch"
+            )
         self.val_samples = self.splits_config.val(self.split_idx)
 
         self.train_dataset = PretrainDataset(

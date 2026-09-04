@@ -1,3 +1,4 @@
+"""From fomo2jomo codebase: https://github.com/jbanusco/fomo25/blob/master/src/data/pretrain_split.py"""
 import os
 import logging
 from utils.fomo2jomo_utils import load_data_pickle, save_data_pickle, parse_dataset_structure, parse_dataset_preprocessed

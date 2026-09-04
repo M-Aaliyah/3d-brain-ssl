@@ -20,7 +20,7 @@ from pathlib import Path
 def get_case_ids(data_dir: str) -> list[str]:
     """
     Collect all case IDs from the FOMO60K preprocessed directory.
-    FOMO60K preprocessed files are .npy arrays; each case is one file
+    FOMO60K preprocessed files are .npy arrays. Each case is one file
     (single-channel, already cropped/normalised by the fomo25 pipeline).
     We strip the extension to get the case ID.
     """

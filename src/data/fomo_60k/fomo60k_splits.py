@@ -1,6 +1,6 @@
 """
 Loads pre-saved FOMO60K splits from JSON and returns a splits config object
-compatible with PretrainDataModule (same interface as fomo25's pretrain_split).
+compatible with PretrainDataModule.
 
 This is so that all SSL experiments use the exact same FOMO60K train/val split.
 """
@@ -16,6 +16,7 @@ class FOMO60KSplitsConfig:
     Minimal splits config compatible with PretrainDataModule.
     The train/val splits are pre-saved to a JSON file (artifacts/splits/fomo60k_splits.json).
     """
+
     _train: list[str]
     _val: list[str]
 

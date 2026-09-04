@@ -1,4 +1,4 @@
-"""From the fomo2jomo repository."""
+"""From the fomo2jomo repository: https://github.com/jbanusco/fomo25"""
 from curses import meta
 import torchvision
 import numpy as np

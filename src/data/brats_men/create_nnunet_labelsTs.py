@@ -1,3 +1,5 @@
+"""Create nnUNet labelsTs from BraTSMEN dataset for evaluation."""
+
 import json
 import shutil
 import argparse
@@ -14,14 +16,10 @@ def find_segmentation_file(case_dir):
     matches = sorted(case_dir.glob("*seg*.nii.gz"))
 
     if len(matches) == 0:
-        raise FileNotFoundError(
-            f"Missing segmentation in {case_dir}"
-        )
+        raise FileNotFoundError(f"Missing segmentation in {case_dir}")
 
     if len(matches) > 1:
-        raise RuntimeError(
-            f"Multiple segmentation files found in {case_dir}"
-        )
+        raise RuntimeError(f"Multiple segmentation files found in {case_dir}")
 
     return matches[0]
 
@@ -33,10 +31,7 @@ def main(args):
 
     test_cases = splits["test"]
 
-    dataset_dir = (
-        Path(args.nnunet_raw)
-        / "Dataset001_BraTSMEN"
-    )
+    dataset_dir = Path(args.nnunet_raw) / "Dataset001_BraTSMEN"
 
     labelsTs = dataset_dir / "labelsTs"
 

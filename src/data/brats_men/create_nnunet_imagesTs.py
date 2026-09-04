@@ -7,12 +7,12 @@ Creates:
             imagesTs/
 
 Modalities:
-    0000 -> t1n
-    0001 -> t1c
-    0002 -> t2w
-    0003 -> t2f
+0000 -> t1n
+0001 -> t1c
+0002 -> t2w
+0003 -> t2f
 
-Example:
+Example usage:
 python create_imagesTs.py \
     --data_dir /vol/biodata/data/BraTS_2023_MEN/TrainData \
     --split_json artifacts/splits/brats_men_splits.json \
@@ -25,7 +25,6 @@ import argparse
 from pathlib import Path
 
 from tqdm import tqdm
-
 
 MODALITY_MAP = {
     "t1n": "0000",
@@ -47,14 +46,10 @@ def find_modality_file(case_dir, keyword):
     matches = sorted(case_dir.glob(f"*{keyword}*.nii.gz"))
 
     if len(matches) == 0:
-        raise FileNotFoundError(
-            f"Missing modality '{keyword}' in {case_dir}"
-        )
+        raise FileNotFoundError(f"Missing modality '{keyword}' in {case_dir}")
 
     if len(matches) > 1:
-        raise RuntimeError(
-            f"Multiple files found for '{keyword}' in {case_dir}"
-        )
+        raise RuntimeError(f"Multiple files found for '{keyword}' in {case_dir}")
 
     return matches[0]
 
@@ -68,9 +63,7 @@ def copy_test_case(case_id, source_dir, imagesTs):
     for modality_name, modality_idx in MODALITY_MAP.items():
         src = find_modality_file(case_dir, modality_name)
 
-        dst = imagesTs / (
-            f"{case_id}_{modality_idx}.nii.gz"
-        )
+        dst = imagesTs / (f"{case_id}_{modality_idx}.nii.gz")
 
         shutil.copy2(src, dst)
 
@@ -82,10 +75,7 @@ def main(args):
 
     test_cases = splits["test"]
 
-    dataset_dir = (
-        Path(args.nnunet_raw)
-        / "Dataset001_BraTSMEN"
-    )
+    dataset_dir = Path(args.nnunet_raw) / "Dataset001_BraTSMEN"
 
     imagesTs = dataset_dir / "imagesTs"
 
