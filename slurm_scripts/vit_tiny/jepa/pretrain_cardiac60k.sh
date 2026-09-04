@@ -33,7 +33,7 @@ torchrun \
 --standalone \
 --nnodes=1 \
 --nproc_per_node=4 \
-"$REPO/src/pretraining/pretrain_fomo60k_jepa.py" \
+"$REPO/src/pretraining/pretrain_jepa.py" \
 --pretrain_data_dir   /data2/cardiac60k-preprocessed/Cardiac60k \
 --splits_json        "$REPO/artifacts/splits/cardiac60k_splits.json" \
 --save_dir           "$REPO/artifacts" \

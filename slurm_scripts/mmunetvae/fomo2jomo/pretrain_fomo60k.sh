@@ -48,7 +48,7 @@ torchrun \
     --standalone \
     --nnodes=1 \
     --nproc_per_node=4 \
-    "$REPO/src/pretraining/pretrain_fomo60k_fomo2jomo.py" \
+    "$REPO/src/pretraining/pretrain_fomo2jomo.py" \
     --save_dir            "$REPO/artifacts" \
     --pretrain_data_dir   /vol/biomedic2/bglocker_studproj/am525/data/fomo-60k-preprocessed/FOMO60k \
     --model_name          mmunetvae \
