@@ -1,10 +1,9 @@
 """
 Adapted from fomo2jomo codebase: "https://github.com/jbanusco/fomo25/blob/master/src/models/supervised_seg.py".
-FOMO2JOMOSegModel for mmunetvae finetuning.
 
-mmunetvae.forward(x_list=inputs) returns {'task_output': tensor}.
-Overrides training_step and validation_step to extract 'task_output'
-before computing loss and metrics.
+Supervised segmentation model for FOMO2JOMO MultiModalUNetVAE. Adapts the model's multi-modal dictionary
+output for segmentation and retains compatible pretrained FOMO2JOMO weights, the reconstruction decoder is frozen
+while the task-specific segmentation pathway is trained downstream.
 
 Configurable loss function and learning rate scheduler.
 """
