@@ -1,0 +1,23 @@
+Model : unetb_scratch
+CSV   : /vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/results/unet_b/from_scratch_brats_men/brats_men_metrics.csv
+Cases : 209
+Date  : 2026-08-05 21:53:10
+============================================================
+
+ET
+  LesionWise Dice     : 0.858 ± 0.227
+  LesionWise HD95     : 27.855 ± 75.799
+  Legacy Dice         : 0.898 ± 0.186
+  Legacy HD95         : 11.264 ± 35.755
+
+TC
+  LesionWise Dice     : 0.837 ± 0.242
+  LesionWise HD95     : 34.517 ± 80.983
+  Legacy Dice         : 0.890 ± 0.196
+  Legacy HD95         : 11.931 ± 35.724
+
+WT
+  LesionWise Dice     : 0.824 ± 0.238
+  LesionWise HD95     : 31.901 ± 77.824
+  Legacy Dice         : 0.875 ± 0.189
+  Legacy HD95         : 12.613 ± 35.881

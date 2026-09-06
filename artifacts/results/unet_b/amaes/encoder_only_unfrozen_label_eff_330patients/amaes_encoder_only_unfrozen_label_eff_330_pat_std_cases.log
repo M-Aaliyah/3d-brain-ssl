@@ -1,0 +1,23 @@
+Model : amaes_encoder_only_unfrozen_label_eff_330_pat
+CSV   : /vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/results/amaes/encoder_only_unfrozen_label_eff_330patients/brats_men_metrics.csv
+Cases : 209
+Date  : 2026-06-23 16:29:20
+============================================================
+
+ET
+  LesionWise Dice     : 0.782 ± 0.300
+  LesionWise HD95     : 52.576 ± 113.588
+  Legacy Dice         : 0.822 ± 0.281
+  Legacy HD95         : 16.319 ± 34.242
+
+TC
+  LesionWise Dice     : 0.706 ± 0.312
+  LesionWise HD95     : 72.727 ± 115.235
+  Legacy Dice         : 0.800 ± 0.284
+  Legacy HD95         : 23.076 ± 39.736
+
+WT
+  LesionWise Dice     : 0.671 ± 0.310
+  LesionWise HD95     : 78.376 ± 108.806
+  Legacy Dice         : 0.778 ± 0.271
+  Legacy HD95         : 25.625 ± 39.562

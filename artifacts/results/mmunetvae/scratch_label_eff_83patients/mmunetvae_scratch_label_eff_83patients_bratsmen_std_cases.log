@@ -1,0 +1,23 @@
+Model : mmunetvae_scratch_label_eff_83patients
+CSV   : artifacts/results/mmunetvae/scratch_label_eff_83patients/brats_men_metrics.csv
+Cases : 209
+Date  : 2026-08-08 14:54:34
+============================================================
+
+ET
+  LesionWise Dice     : 0.773 ± 0.307
+  LesionWise HD95     : 49.166 ± 109.623
+  Legacy Dice         : 0.809 ± 0.291
+  Legacy HD95         : 18.257 ± 47.451
+
+TC
+  LesionWise Dice     : 0.759 ± 0.310
+  LesionWise HD95     : 52.330 ± 110.568
+  Legacy Dice         : 0.802 ± 0.295
+  Legacy HD95         : 18.742 ± 47.357
+
+WT
+  LesionWise Dice     : 0.708 ± 0.311
+  LesionWise HD95     : 69.956 ± 116.258
+  Legacy Dice         : 0.782 ± 0.289
+  Legacy HD95         : 22.844 ± 48.795

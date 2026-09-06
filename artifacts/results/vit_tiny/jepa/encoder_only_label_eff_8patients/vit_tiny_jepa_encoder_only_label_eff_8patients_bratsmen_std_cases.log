@@ -1,0 +1,23 @@
+Model : vit_tiny_jepa_encoder_only_label_eff_8patients
+CSV   : artifacts/results/vit_tiny/jepa/encoder_only_label_eff_8patients/brats_men_metrics.csv
+Cases : 209
+Date  : 2026-08-07 17:54:10
+============================================================
+
+ET
+  LesionWise Dice     : 0.326 ± 0.305
+  LesionWise HD95     : 153.245 ± 171.262
+  Legacy Dice         : 0.347 ± 0.313
+  Legacy HD95         : 105.066 ± 145.446
+
+TC
+  LesionWise Dice     : 0.321 ± 0.305
+  LesionWise HD95     : 153.859 ± 170.820
+  Legacy Dice         : 0.342 ± 0.313
+  Legacy HD95         : 105.657 ± 145.106
+
+WT
+  LesionWise Dice     : 0.268 ± 0.264
+  LesionWise HD95     : 157.431 ± 164.717
+  Legacy Dice         : 0.291 ± 0.274
+  Legacy HD95         : 103.083 ± 136.607

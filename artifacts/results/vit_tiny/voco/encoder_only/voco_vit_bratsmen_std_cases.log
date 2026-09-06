@@ -1,0 +1,23 @@
+Model : voco_vit
+CSV   : /vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/results/vit_tiny/voco_vit/brats_men_metrics.csv
+Cases : 209
+Date  : 2026-08-05 21:53:15
+============================================================
+
+ET
+  LesionWise Dice     : 0.715 ± 0.307
+  LesionWise HD95     : 62.125 ± 123.468
+  Legacy Dice         : 0.752 ± 0.293
+  Legacy HD95         : 20.397 ± 42.711
+
+TC
+  LesionWise Dice     : 0.704 ± 0.312
+  LesionWise HD95     : 62.806 ± 123.251
+  Legacy Dice         : 0.741 ± 0.300
+  Legacy HD95         : 21.061 ± 42.659
+
+WT
+  LesionWise Dice     : 0.700 ± 0.306
+  LesionWise HD95     : 64.003 ± 122.218
+  Legacy Dice         : 0.737 ± 0.289
+  Legacy HD95         : 22.486 ± 43.349

@@ -1,0 +1,23 @@
+Model : vit_tiny_scratch
+CSV   : /vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/results/vit_tiny/from_scratch_brats_men/brats_men_metrics.csv
+Cases : 209
+Date  : 2026-08-05 21:53:13
+============================================================
+
+ET
+  LesionWise Dice     : 0.647 ± 0.354
+  LesionWise HD95     : 83.116 ± 141.803
+  Legacy Dice         : 0.681 ± 0.349
+  Legacy HD95         : 59.013 ± 122.046
+
+TC
+  LesionWise Dice     : 0.637 ± 0.358
+  LesionWise HD95     : 83.485 ± 141.640
+  Legacy Dice         : 0.671 ± 0.354
+  Legacy HD95         : 59.395 ± 121.941
+
+WT
+  LesionWise Dice     : 0.639 ± 0.352
+  LesionWise HD95     : 85.790 ± 141.607
+  Legacy Dice         : 0.675 ± 0.349
+  Legacy HD95         : 59.671 ± 121.862

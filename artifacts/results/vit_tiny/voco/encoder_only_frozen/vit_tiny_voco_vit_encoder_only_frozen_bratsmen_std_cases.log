@@ -1,0 +1,23 @@
+Model : vit_tiny_voco_vit_encoder_only_frozen
+CSV   : artifacts/results/vit_tiny/voco_vit/encoder_only_frozen/brats_men_metrics.csv
+Cases : 209
+Date  : 2026-08-08 14:57:44
+============================================================
+
+ET
+  LesionWise Dice     : 0.686 ± 0.322
+  LesionWise HD95     : 65.060 ± 126.716
+  Legacy Dice         : 0.721 ± 0.312
+  Legacy HD95         : 21.188 ± 43.091
+
+TC
+  LesionWise Dice     : 0.672 ± 0.325
+  LesionWise HD95     : 67.403 ± 126.924
+  Legacy Dice         : 0.711 ± 0.317
+  Legacy HD95         : 21.738 ± 43.025
+
+WT
+  LesionWise Dice     : 0.671 ± 0.320
+  LesionWise HD95     : 68.989 ± 125.773
+  Legacy Dice         : 0.708 ± 0.309
+  Legacy HD95         : 22.902 ± 43.401

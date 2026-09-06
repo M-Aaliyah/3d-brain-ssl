@@ -1,0 +1,23 @@
+Model : jepa_vit
+CSV   : /vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/results/vit_tiny/jepa_vit/brats_men_metrics.csv
+Cases : 209
+Date  : 2026-08-05 21:53:16
+============================================================
+
+ET
+  LesionWise Dice     : 0.604 ± 0.350
+  LesionWise HD95     : 92.928 ± 148.123
+  Legacy Dice         : 0.637 ± 0.347
+  Legacy HD95         : 35.346 ± 70.294
+
+TC
+  LesionWise Dice     : 0.595 ± 0.353
+  LesionWise HD95     : 93.270 ± 147.968
+  Legacy Dice         : 0.627 ± 0.351
+  Legacy HD95         : 35.688 ± 70.259
+
+WT
+  LesionWise Dice     : 0.591 ± 0.342
+  LesionWise HD95     : 91.387 ± 144.049
+  Legacy Dice         : 0.625 ± 0.337
+  Legacy HD95         : 30.855 ± 57.040

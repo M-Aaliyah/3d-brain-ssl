@@ -1,0 +1,23 @@
+Model : nnunet_83_bestckpt
+CSV   : /vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/results/nnunet/brats_bestckpt_83/brats_men_metrics.csv
+Cases : 209
+Date  : 2026-08-27 15:44:24
+============================================================
+
+ET
+  LesionWise Dice     : 0.713 ± 0.335
+  LesionWise HD95     : 86.303 ± 127.316
+  Legacy Dice         : 0.851 ± 0.267
+  Legacy HD95         : 34.068 ± 91.620
+
+TC
+  LesionWise Dice     : 0.705 ± 0.339
+  LesionWise HD95     : 86.622 ± 125.867
+  Legacy Dice         : 0.834 ± 0.278
+  Legacy HD95         : 35.320 ± 91.450
+
+WT
+  LesionWise Dice     : 0.757 ± 0.302
+  LesionWise HD95     : 64.436 ± 113.464
+  Legacy Dice         : 0.835 ± 0.268
+  Legacy HD95         : 34.050 ± 91.573

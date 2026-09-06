@@ -1,0 +1,23 @@
+Model : vit_tiny_voco_encoder_only_label_eff_83patients
+CSV   : artifacts/results/vit_tiny/voco/encoder_only_label_eff_83patients/brats_men_metrics.csv
+Cases : 209
+Date  : 2026-08-07 17:54:16
+============================================================
+
+ET
+  LesionWise Dice     : 0.677 ± 0.318
+  LesionWise HD95     : 68.185 ± 130.368
+  Legacy Dice         : 0.712 ± 0.310
+  Legacy HD95         : 25.619 ± 56.699
+
+TC
+  LesionWise Dice     : 0.659 ± 0.323
+  LesionWise HD95     : 71.435 ± 129.510
+  Legacy Dice         : 0.701 ± 0.316
+  Legacy HD95         : 26.799 ± 56.736
+
+WT
+  LesionWise Dice     : 0.651 ± 0.312
+  LesionWise HD95     : 74.404 ± 127.017
+  Legacy Dice         : 0.699 ± 0.302
+  Legacy HD95         : 26.835 ± 52.102

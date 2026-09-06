@@ -1,0 +1,23 @@
+Model : fomo2jomo_v1_330
+CSV   : artifacts/results/fomo2jomo/label_eff_v1_330patients/brats_men_metrics.csv
+Cases : 209
+Date  : 2026-08-30 14:38:36
+============================================================
+
+ET
+  LesionWise Dice     : 0.838 ± 0.249
+  LesionWise HD95     : 35.851 ± 91.761
+  Legacy Dice         : 0.877 ± 0.218
+  Legacy HD95         : 14.720 ± 45.374
+
+TC
+  LesionWise Dice     : 0.779 ± 0.279
+  LesionWise HD95     : 56.808 ± 102.076
+  Legacy Dice         : 0.868 ± 0.224
+  Legacy HD95         : 15.675 ± 45.232
+
+WT
+  LesionWise Dice     : 0.743 ± 0.281
+  LesionWise HD95     : 63.799 ± 104.820
+  Legacy Dice         : 0.851 ± 0.219
+  Legacy HD95         : 17.250 ± 45.209
