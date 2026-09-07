@@ -47,10 +47,10 @@ changing anatomy and imaging modality.
 
 The SSL approaches evaluated are:
 
-- **AMAES** - masked reconstruction pretraining [1]
-- **FOMO2JOMO** - disentangled cross-contrast reconstruction [3]
-- **VoCo** - crop-based contrastive learning for contextual position prediction [4]
-- **Neuro-JEPA** - latent-predictive representation learning [2]
+- **AMAES** - masked reconstruction pretraining [1, 8, 9]
+- **FOMO2JOMO** - disentangled cross-contrast reconstruction [3, 8, 9]
+- **VoCo** - crop-based contrastive learning for contextual position prediction [4, 11, 12]
+- **Neuro-JEPA** - latent-predictive representation learning [2, 10]
 
 The principal downstream architectures are:
 
@@ -916,4 +916,21 @@ nnU-Net. GitHub, 2021. URL https://github.com/MIC-DKFZ/nnUNet/. [Code].
 
 [7] Fabian Isensee, Paul F Jaeger, Simon AA Kohl, Jens Petersen, and Klaus H Maier-Hein.
 nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation.
-Nature methods, 18(2):203–211, 2021. doi: 10.1038/s41592-020-01008-z. 
+Nature methods, 18(2):203–211, 2021. doi: 10.1038/s41592-020-01008-z.
+
+[8] Sebastian Nørgaard Llambias, Julia Machnio, Asbjørn Munk, Jakob Ambsdorf, Mads
+Nielsen, and Mostafa Mehdipour Ghazi. Yucca: A Deep Learning Framework For Medical Image Analysis. arXiv, 2024. doi: 10.48550/arXiv.2407.19888. [Preprint]. Version 1.
+
+[9] Asbjørn Munk, Jakob Ambsdorf, Sebastian Llambias, and Mads Nielsen. AMAES: Aug-
+mented Masked Autoencoder Pretraining on Public Brain MRI Data for 3D-Native Segmentation. MICCAI Workshop on Advancing Data Solutions in Medical Imaging AI (ADSMI
+2024), 2024. doi: 10.48550/arXiv.2408.00640.
+
+[10] Haoxu Huang, Long Chen, Jingyun Chen, Jinu Hyun, James Ryan Loftus, Kara Melmed,
+et al. Learning Sparse Latent Predictive Foundation Model for Multimodal Neuroimaging.
+arXiv, 2026. doi: 10.48550/arXiv.2606.14957. [Preprint]. Version 3.
+
+[11] Linshan Wu, Jiaxin Zhuang, and Hao Chen. Large-Scale 3D Medical Image Pre-training
+with Geometric Context Priors. IEEE Transactions on Pattern Analysis and Machine Intelligence, 48(03):3801–3818, 2026. ISSN 1939-3539. doi: 10.1109/TPAMI.2025.3639593.
+
+[12] Linshan Wu, Jiaxin Zhuang, and Hao Chen. VoCo: A Simple-Yet-Effective Volume Contrastive Learning Framework for 3D Medical Image Analysis. In 2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pages 22873–22882, Seattle,
+WA, USA, 2024. IEEE.
