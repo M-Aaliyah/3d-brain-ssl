@@ -186,6 +186,7 @@ def plot_metric(
     label_dict=legend_labels,
     out_dir=BRATS_OUT_DIR,
     legend_loc=None,
+    dataset_split_mode="patients",
 ):
     x_vals = list(range(len(counts)))
     fig, ax = plt.subplots(figsize=(FIG_WIDTH, FIG_HEIGHT))
@@ -201,7 +202,7 @@ def plot_metric(
             markeredgewidth=0.5,
         )
 
-    ax.set_xlabel("Labelled finetuning patients", labelpad=1.5)
+    ax.set_xlabel(f"Labelled finetuning {dataset_split_mode}", labelpad=2)
     ax.set_ylabel(y_label, labelpad=2)
 
     ax.set_xticks(x_vals)
@@ -273,21 +274,25 @@ plot_metric(
     "voxel_dice",
     "Mean Dice",
     "voxel_mean_dice",
+    dataset_split_mode="patients",
 )
 plot_metric(
     "voxel_hd95",
     "Mean HD95 (mm)",
     "voxel_mean_hd95",
+    dataset_split_mode="patients",
 )
 plot_metric(
     "lesion_dice",
     "Mean lesion-wise Dice",
     "lesion_mean_dice",
+    dataset_split_mode="patients",
 )
 plot_metric(
     "lesion_hd95",
     "Mean lesion-wise HD95 (mm)",
     "lesion_mean_hd95",
+    dataset_split_mode="patients",
 )
 
 # Cardiac plots
@@ -299,6 +304,7 @@ plot_metric(
     counts=care_label_counts,
     models=care_models,
     out_dir=CARE_OUT_DIR,
+    dataset_split_mode="cases",
 )
 plot_metric(
     "hd95",
@@ -308,6 +314,7 @@ plot_metric(
     counts=care_label_counts,
     models=care_models,
     out_dir=CARE_OUT_DIR,
+    dataset_split_mode="cases",
 )
 
 print(f"Saved brain plots to: {BRATS_OUT_DIR.resolve()}")
