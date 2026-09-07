@@ -14,7 +14,7 @@ N=${N_VALUES[$SLURM_ARRAY_TASK_ID]}
 REPO=/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl
 CONDA_ROOT=/vol/bitbucket/am525/miniconda3
 ENV_NAME=3d-brain-ssl-env
-RUN_TAG="label_eff_v1_${N}patients"
+RUN_TAG="encoder_only_unfrozen_label_eff_v1_${N}patients"
 FINETUNE_CKPT="$REPO/artifacts/models/finetuning/mmunetvae/fomo2jomo/$RUN_TAG/mmunetvae/version_0/last.ckpt"
 
 source "$CONDA_ROOT/etc/profile.d/conda.sh"

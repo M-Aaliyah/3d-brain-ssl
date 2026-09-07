@@ -1,0 +1,56 @@
+amsgrad: false
+betas: !!python/tuple
+- 0.9
+- 0.999
+compile_mode: default
+config:
+  allow_missing_modalities: false
+  augmentation_preset: basic
+  batch_size: 2
+  effective_batch_size: 2
+  epochs: 150
+  experiment: amaes_finetune_unet_b
+  image_extension: .npy
+  labels:
+  - '0'
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  learning_rate: 0.0001
+  loss_fn: dice_focal
+  lr_scheduler: cosine
+  model_dimensions: 3D
+  model_name: unet_b
+  num_classes: 8
+  num_devices: 1
+  num_modalities: 1
+  num_workers: 8
+  patch_size: !!python/tuple
+  - 96
+  - 96
+  - 96
+  precision: bf16-mixed
+  pretrained_ckpt: /vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/models/pretraining/amaes/Cardiac60k/unet_b_lw_dec/versions/version_0/last.ckpt
+  run_type: finetune
+  save_dir: /vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/models/finetuning/unet_b/amaes/encoder_only_unfrozen_care_label_eff_6cases/unet_b
+  seed: 826004230
+  task_type: segmentation
+  train_batches_per_epoch: 250
+  train_data_dir: /vol/biomedic2/bglocker_studproj/am525/data/care-preprocessed/CARE
+  train_dataset_size: 6
+  val_dataset_size: 6
+  version: 0
+  version_dir: /vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl/artifacts/models/finetuning/unet_b/amaes/encoder_only_unfrozen_care_label_eff_6cases/unet_b/version_0
+  weight_decay: 3.0e-05
+decoder_init: random
+deep_supervision: false
+do_compile: false
+eps: 1.0e-08
+learning_rate: 0.0001
+loss_fn: dice_focal
+lr_scheduler: cosine
+weight_decay: 3.0e-05

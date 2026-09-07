@@ -22,8 +22,7 @@ venv/
 wandb/
 
 # Logs
-logs/
-*.log
+slurm_logs/
 
 # Temporary
 # *.json
@@ -57,4 +56,5 @@ tmp/
 
 # Generated artifacts
 artifacts/predictions/
-artifacts/visualizations/
+artifacts/visualizations//artifacts/models/finetuning/mmunetvae/fomo2jomo/OLD_encoder_only/
+/artifacts/models/finetuning/mmunetvae/fomo2jomo/OLD_encoder_only_frozen/

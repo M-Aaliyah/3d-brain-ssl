@@ -16,7 +16,7 @@ REPO=/vol/biomedic2/bglocker_studproj/am525/3d-brain-ssl
 CONDA_ROOT=/vol/bitbucket/am525/miniconda3
 ENV_NAME=3d-brain-ssl-env
 PRETRAINED_CKPT="$REPO/artifacts/models/pretraining/fomo2jomo/FOMO60k/mmunetvae/versions/version_1/last.ckpt"
-RUN_TAG="label_eff_v1_${N}patients"
+RUN_TAG="encoder_only_unfrozen_label_eff_v1_${N}patients"
 
 BEST_LR="2e-4"
 BEST_WD="1e-5"
