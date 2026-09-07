@@ -921,8 +921,7 @@ Nature methods, 18(2):203–211, 2021. doi: 10.1038/s41592-020-01008-z.
 [8] Sebastian Nørgaard Llambias, Julia Machnio, Asbjørn Munk, Jakob Ambsdorf, Mads
 Nielsen, and Mostafa Mehdipour Ghazi. Yucca: A Deep Learning Framework For Medical Image Analysis. arXiv, 2024. doi: 10.48550/arXiv.2407.19888. [Preprint]. Version 1.
 
-[9] Asbjørn Munk, Jakob Ambsdorf, Sebastian Llambias, and Mads Nielsen. AMAES: Aug-
-mented Masked Autoencoder Pretraining on Public Brain MRI Data for 3D-Native Segmentation. MICCAI Workshop on Advancing Data Solutions in Medical Imaging AI (ADSMI
+[9] Asbjørn Munk, Jakob Ambsdorf, Sebastian Llambias, and Mads Nielsen. AMAES: Augmented Masked Autoencoder Pretraining on Public Brain MRI Data for 3D-Native Segmentation. MICCAI Workshop on Advancing Data Solutions in Medical Imaging AI (ADSMI
 2024), 2024. doi: 10.48550/arXiv.2408.00640.
 
 [10] Haoxu Huang, Long Chen, Jingyun Chen, Jinu Hyun, James Ryan Loftus, Kara Melmed,
