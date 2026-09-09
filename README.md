@@ -895,41 +895,30 @@ used to produce the results in the report.
 
 ## References
 
-[1] Asbjørn Munk and Jakob Ambsdorf. FOMO25 Challenge Codebase. GitHub, 2025. URL
-https://github.com/fomo25/baseline-codebase. [Code].
+[1] Munk A and Ambsdorf J. FOMO25 Challenge Codebase. GitHub. [Code]. 2025. Available
+from: https://github.com/fomo25/baseline-codebase
 
-[2] Haoxu Huang, Long Chen, Jingyun Chen, Jinu Hyun, James Ryan Loftus, Kara Melmed,
-et al. Neuro-JEPA: Learning Sparse Latent Predictive Foundation Model for Multimodal
-Neuroimaging. GitHub, 2026. URL https://github.com/NYUMedML/Neuro-JEPA. [Code].
+[2] Huang H, Chen L, Chen J, Hyun J, Loftus JR, Melmed K, et al. Neuro-JEPA: Learning
+Sparse Latent Predictive Foundation Model for Multimodal Neuroimaging. GitHub. [Code]. 2026. Available from: https://github.com/NYUMedML/Neuro-JEPA
 
-[3] Pedro M. Gordaliza, Jaume Banus, Benoît Gérin, Maxence Wynen, Nataliia Molchanova,
-Jonas Richiardi, et al. FOMO25 Challenge Code Team: FOMO2JOMO. GitHub, 2025.
-URL https://github.com/jbanusco/fomo25. [Code].
+[3] Gordaliza PM, Banus J, Gérin B, Wynen M, Molchanova N, Richiardi J, et al. FOMO25
+Challenge Code Team: FOMO2JOMO. GitHub. [Code]. 2025. Available from: https://github.com/jbanusco/fomo25
 
-[4] Linshan Wu, Jiaxin Zhuang, and Hao Chen. VoCo. GitHub, 2025. URL https://github.com/Luffy03/VoCo. [Code].
+[4] Wu L, Zhuang J, and Chen H. VoCo. GitHub. [Code]. 2025. Available from: https://github.com/Luffy03/VoCo
 
-[5] Rachit Saluja and Verena Chung. BraTS 2023 Lesion-Wise Performance Metrics for
-Segmentation Challenges. GitHub, 2023. URL https://github.com/rachitsaluja/BraTS-2023-Metrics. [Code].
+[5] Saluja R and Chung V. BraTS 2023 Lesion-Wise Performance Metrics for Segmentation
+Challenges. GitHub. [Code]. 2023. Available from: https://github.com/rachitsaluja/BraTS-2023-Metrics
 
-[6] Fabian Isensee, Paul F Jaeger, Simon AA Kohl, Jens Petersen, and Klaus H Maier-Hein.
-nnU-Net. GitHub, 2021. URL https://github.com/MIC-DKFZ/nnUNet/. [Code].
+[6] Isensee F, Jaeger PF, Kohl SA, Petersen J, and Maier-Hein KH. nnU-Net. GitHub. [Code]. 2021. Available from: https://github.com/MIC-DKFZ/nnUNet/
 
-[7] Fabian Isensee, Paul F Jaeger, Simon AA Kohl, Jens Petersen, and Klaus H Maier-Hein.
-nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation.
-Nature methods, 18(2):203–211, 2021. doi: 10.1038/s41592-020-01008-z.
+[7] Isensee F, Jaeger PF, Kohl SA, Petersen J, and Maier-Hein KH. nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation. Nature Methods 2021;18(2):203–11. doi: 10.1038/s41592-020-01008-z
 
-[8] Sebastian Nørgaard Llambias, Julia Machnio, Asbjørn Munk, Jakob Ambsdorf, Mads
-Nielsen, and Mostafa Mehdipour Ghazi. Yucca: A Deep Learning Framework For Medical Image Analysis. arXiv, 2024. doi: 10.48550/arXiv.2407.19888. [Preprint]. Version 1.
+[8] Llambias SN, Machnio J, Munk A, Ambsdorf J, Nielsen M, and Ghazi MM. Yucca: A Deep Learning Framework For Medical Image Analysis. arXiv 2024. [Preprint]. Version 1. doi: 10.48550/arXiv.2407.19888
 
-[9] Asbjørn Munk, Jakob Ambsdorf, Sebastian Llambias, and Mads Nielsen. AMAES: Augmented Masked Autoencoder Pretraining on Public Brain MRI Data for 3D-Native Segmentation. MICCAI Workshop on Advancing Data Solutions in Medical Imaging AI (ADSMI
-2024), 2024. doi: 10.48550/arXiv.2408.00640.
+[9] Munk A, Ambsdorf J, Llambias S, and Nielsen M. AMAES: Augmented Masked Autoencoder Pretraining on Public Brain MRI Data for 3D-Native Segmentation. arXiv 2024. [Preprint]. Version 2. doi: 10.48550/arXiv.2408.00640
 
-[10] Haoxu Huang, Long Chen, Jingyun Chen, Jinu Hyun, James Ryan Loftus, Kara Melmed,
-et al. Learning Sparse Latent Predictive Foundation Model for Multimodal Neuroimaging.
-arXiv, 2026. doi: 10.48550/arXiv.2606.14957. [Preprint]. Version 3.
+[10] Huang H, Chen L, Chen J, Hyun J, Loftus JR, Melmed K, et al. Learning Sparse Latent Predictive Foundation Model for Multimodal Neuroimaging. arXiv 2026. [Preprint]. Version 3. doi: 10.48550/arXiv.2606.14957
 
-[11] Linshan Wu, Jiaxin Zhuang, and Hao Chen. Large-Scale 3D Medical Image Pre-training
-with Geometric Context Priors. IEEE Transactions on Pattern Analysis and Machine Intelligence, 48(03):3801–3818, 2026. ISSN 1939-3539. doi: 10.1109/TPAMI.2025.3639593.
+[11] Wu L, Zhuang J, and Chen H. Large-Scale 3D Medical Image Pre-training with Geometric Context Priors. IEEE Transactions on Pattern Analysis and Machine Intelligence 2026;48(3):3801–18. doi: 10.1109/TPAMI.2025.3639593
 
-[12] Linshan Wu, Jiaxin Zhuang, and Hao Chen. VoCo: A Simple-Yet-Effective Volume Contrastive Learning Framework for 3D Medical Image Analysis. In 2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pages 22873–22882, Seattle,
-WA, USA, 2024. IEEE.
+[12] Wu L, Zhuang J, and Chen H. VoCo: A Simple-Yet-Effective Volume Contrastive Learning Framework for 3D Medical Image Analysis. In: 2024 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR). Seattle, WA, USA: IEEE, 2024 p. 22873–82. doi: 10.1109/CVPR52733.2024.02158
