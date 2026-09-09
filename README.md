@@ -47,10 +47,10 @@ changing anatomy and imaging modality.
 
 The SSL approaches evaluated are:
 
-- **AMAES** - masked reconstruction pretraining [1, 8, 9]
-- **FOMO2JOMO** - disentangled cross-contrast reconstruction [3, 8, 9]
-- **VoCo** - crop-based contrastive learning for contextual position prediction [4, 11, 12]
-- **Neuro-JEPA** - latent-predictive representation learning [2, 10]
+- **AMAES** - masked reconstruction pretraining
+- **FOMO2JOMO** - disentangled cross-contrast reconstruction
+- **VoCo** - crop-based contrastive learning for contextual position prediction
+- **Neuro-JEPA** - latent-predictive representation learning
 
 The principal downstream architectures are:
 
