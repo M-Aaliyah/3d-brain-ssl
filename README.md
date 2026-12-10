@@ -1202,23 +1202,6 @@ See the [MIDL reproducibility guidelines](https://www.midl.io/reproducibility).
 
 ---
 
-## Citation
-
-If using this framework, please cite the accompanying manuscript:
-
-```bibtex
-@unpublished{merchant2027controlled,
-  author = {Merchant, Aaliyah and Glocker, Ben and Mehta, Raghav},
-  title = {A Controlled Evaluation of Self-Supervised Pretraining Strategies for 3D Medical Image Segmentation},
-  year = {2027},
-  note = {Manuscript}
-}
-```
-
-The citation is provisional until publication details are available. Please also cite the original SSL methods, datasets, nnU-Net and evaluation tools where applicable.
-
----
-
 ## References
 
 [1] Munk A and Ambsdorf J. FOMO25 Challenge Codebase. GitHub. [Code]. 2025. Available
