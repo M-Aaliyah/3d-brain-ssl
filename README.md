@@ -5,11 +5,17 @@ Department of Computing, Imperial College London, UK
 
 Research code accompanying our manuscript on self-supervised learning (SSL) for 3D medical image segmentation. This framework supports controlled comparisons of four SSL objectives across backbone architectures, labelled training-data budgets, complementary segmentation metrics and two imaging domains.
 
-![alt text](image.png)
-
 The repository documents the experimental pipeline from data preparation and pretraining through independently optimised downstream adaptation, held-out evaluation, statistical analysis and publication figure generation.
 
 ---
+
+<p align="center">
+  <img src="docs/assets/overview_fig.png" width="100%" alt="Overview of the controlled SSL evaluation framework">
+</p>
+
+<p align="center">
+  <em>Overview of the experimental framework for evaluating self-supervised pretraining across architectures, imaging modalities and labelled training-data budgets.</em>
+</p>
 
 ## Contents
 
