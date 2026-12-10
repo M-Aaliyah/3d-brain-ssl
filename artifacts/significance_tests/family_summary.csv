@@ -1,0 +1,9 @@
+correction_family,tests,significant
+BraTS|frozen_ablation|macro,20,14
+BraTS|frozen_ablation|structure,60,41
+BraTS|gain_change|macro,20,17
+BraTS|matched_scratch|macro,80,42
+BraTS|matched_scratch|structure,240,133
+BraTS|objective_architecture|macro,12,8
+CARE|matched_scratch|macro,16,4
+CARE|matched_scratch|structure,112,11

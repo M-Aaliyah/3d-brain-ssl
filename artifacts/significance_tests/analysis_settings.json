@@ -1,0 +1,14 @@
+{
+  "test": "Two-sided paired t-test (one-sample t-test of oriented differences)",
+  "correction": "none",
+  "alpha": 0.05,
+  "bootstrap": 10000,
+  "seed": 42,
+  "ci": "Pointwise percentile patient bootstrap, not multiplicity adjusted",
+  "unit": "Patient; repeated BraTS scans averaged within patient, then equal-weight region macro",
+  "gain": "Dice A-B; HD95 B-A; positive is favourable",
+  "limitations": "Conditional on fixed trained models and training subsets; CARE n=12 and skewed differences make inference exploratory; region and ablation tests secondary; unadjusted tests are exploratory; no study-wide FWER control across separate families.",
+  "numpy": "1.26.4",
+  "pandas": "3.0.3",
+  "scipy": "1.17.1"
+}
