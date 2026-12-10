@@ -58,3 +58,31 @@ tmp/
 artifacts/predictions/
 artifacts/visualizations//artifacts/models/finetuning/mmunetvae/fomo2jomo/OLD_encoder_only/
 /artifacts/models/finetuning/mmunetvae/fomo2jomo/OLD_encoder_only_frozen/
+
+# Local medical imaging datasets
+/data/
+
+# Prevent accidental uploads of new model checkpoints
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+
+# Restricted AI-POD pretrained checkpoints
+**/[Cc]ardiac60k/**/*.ckpt
+
+
+# Restricted AI-POD checkpoint paths
+/artifacts/models/finetuning/unet_b/amaes/encoder_only_unfrozen_care_label_eff_1cases/unet_b/version_0/last.ckpt
+/artifacts/models/finetuning/unet_b/amaes/encoder_only_unfrozen_care_label_eff_21cases/unet_b/version_0/last.ckpt
+/artifacts/models/finetuning/unet_b/amaes/encoder_only_unfrozen_care_label_eff_6cases/unet_b/version_0/last.ckpt
+/artifacts/models/finetuning/unet_b/amaes/encoder_only_unfrozen_care/unet_b/version_0/last.ckpt
+/artifacts/models/finetuning/unet_b/voco/encoder_only_unfrozen_care/unet_b/version_1/last.ckpt
+/artifacts/models/finetuning/unet_b/voco/voco_unetb_care_label_eff_1cases/unet_b/version_0/last.ckpt
+/artifacts/models/finetuning/unet_b/voco/voco_unetb_care_label_eff_21cases/unet_b/version_0/last.ckpt
+/artifacts/models/finetuning/unet_b/voco/voco_unetb_care_label_eff_6cases/unet_b/version_0/last.ckpt
+/artifacts/models/pretraining/amaes/Cardiac60k/unet_b_lw_dec/versions/version_0/last.ckpt
+/artifacts/models/pretraining/jepa/Cardiac60k/vit_tiny/versions/version_0/last.ckpt
+/artifacts/models/pretraining/voco/Cardiac60k/unet_b/versions/version_0/last.ckpt
+/artifacts/models/pretraining/voco/Cardiac60k/vit_tiny/versions/version_0/last.ckpt
+/artifacts/models/finetuning/unet_b/voco/encoder_only_unfrozen/unet_b/version_1/last.ckpt
