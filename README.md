@@ -78,6 +78,14 @@ For the cardiac CT experiments reported, the controlled
 comparison uses **UNet-B** with AMAES and VoCo pretraining, together with the
 architecture-matched UNet-B model trained from scratch and nnU-Net.
 
+<p align="center">
+  <img src="docs/assets/ssl_objectives.png" width="100%" alt="Self-supervised pretraining objectives">
+</p>
+
+<p align="center">
+  <em>Overview of the four self-supervised pretraining objectives evaluated in this study.</em>
+</p>
+
 ---
 
 ## Project Structure
