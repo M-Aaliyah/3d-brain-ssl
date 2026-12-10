@@ -1,17 +1,13 @@
-# Self-Supervised Pretraining for 3D Medical Image Analysis
+# A Controlled Evaluation of Self-Supervised Pretraining Strategies for 3D Medical Image Segmentation
 
-**MSc Individual Project - Imperial College London**
+**Aaliyah Merchant, Ben Glocker and Raghav Mehta**  
+Department of Computing, Imperial College London, UK
 
-This repository contains the code, experiment configurations, dataset splits,
-selected hyperparameter-search outputs, model checkpoints, evaluation scripts and
-visualisation utilities used for the project *Self-Supervised Pretraining for 3D Medical Image Analysis*
-by Aaliyah Merchant.
+Research code accompanying our manuscript on self-supervised learning (SSL) for 3D medical image segmentation. This framework supports controlled comparisons of four SSL objectives across backbone architectures, labelled training-data budgets, complementary segmentation metrics and two imaging domains.
 
-The study investigates when large-scale self-supervised learning (SSL) provides
-measurable benefits for 3D medical image segmentation. Experiments compare
-multiple SSL objectives using architecture-matched models trained from random
-initialisation, different amounts of labelled downstream data, frozen and fully
-finetuned encoder adaptation strategies, with two medical imaging domains.
+![alt text](image.png)
+
+The repository documents the experimental pipeline from data preparation and pretraining through independently optimised downstream adaptation, held-out evaluation, statistical analysis and publication figure generation.
 
 ---
 
@@ -31,8 +27,13 @@ finetuned encoder adaptation strategies, with two medical imaging domains.
   - [6. Frozen-Encoder Ablations](#6-frozen-encoder-ablations)
   - [7. nnU-Net Supervised Reference](#7-nnunet-supervised-reference)
   - [8. Held-Out Evaluation and Result Aggregation](#8-held-out-evaluation-and-result-aggregation)
-  - [9. Visualisation](#9-visualisation)
+  - [9. Statistical Analysis](#9-statistical-analysis)
+  - [10. Figures](#10-publication-figures)
+  - [11. Appendix Tables](#11-appendix-tables)
+  - [12. Cardiac Structure and Site-Stratified Analysis](#12-cardiac-structure-and-site-stratified-analysis)
 - [Model Checkpoints and Results](#model-checkpoints-and-results)
+- [Reproducibility and Availability](#reproducibility-and-availability)
+- [Citation](#citation)
 - [References](#references)
 
 ---
@@ -42,24 +43,27 @@ finetuned encoder adaptation strategies, with two medical imaging domains.
 The primary downstream task is **brain MRI segmentation** using BraTS2023-MEN.
 
 A second set of experiments evaluates **whole-heart segmentation from cardiac CT**
-using CARE-Whole Heart data to examine whether the main findings generalise when
-changing anatomy and imaging modality.
+using CARE-Whole Heart data to explore transfer across imaging modalities and
+segmentation targets (tumour segmentation versus anatomical structure segmentation).
 
 The SSL approaches evaluated are:
 
-- **AMAES** - masked reconstruction pretraining
-- **FOMO2JOMO** - disentangled cross-contrast reconstruction
-- **VoCo** - crop-based contrastive learning for contextual position prediction
-- **Neuro-JEPA** - latent-predictive representation learning
+- **AMAES** - masked reconstruction pretraining [1, 8, 9]
+- **FOMO2JOMO** - disentangled cross-contrast reconstruction [3, 8, 9]
+- **VoCo** - crop-based contrastive learning for contextual position prediction [4, 11, 12]
+- **Neuro-JEPA** - latent-predictive representation learning [2, 10]
 
-The principal downstream architectures are:
+The evaluated combinations are:
 
-- **UNet-B**
-- **ViT-Tiny**
-- **MultiModalUNetVAE**
+| Backbone | SSL objectives | Downstream domain |
+| --- | --- | --- |
+| UNet-B | AMAES, VoCo | Brain MRI and cardiac CT |
+| ViT-Tiny | VoCo, Neuro-JEPA | Brain MRI |
+| MultiModalUNetVAE | FOMO2JOMO | Brain MRI |
 
-Architecture-matched models trained from scratch are used to isolate the effect of
-SSL pretraining.
+Each pretrained configuration is compared with an independently optimised,
+architecture-matched model trained from scratch to estimate pretraining benefit
+under the downstream adaptation protocol.
 
 A single-model **nnU-Net** configuration is additionally used as a strong
 task-specific supervised reference.
@@ -81,7 +85,10 @@ architecture-matched UNet-B model trained from scratch and nnU-Net.
 │   │   └── finetuning/     # Downstream checkpoints
 │   ├── results/            # Held-out evaluation outputs
 │   ├── splits/             # Dataset split files
-│   └── figures/            # Generated report figures
+│   ├── figures/            # Generated paper figures
+│   ├── significance_tests/ # Paired tests, bootstrap CIs and descriptive statistics
+│   ├── tables/             # Generated LaTeX tables
+│   └── predictions/        # Locally generated segmentation predictions
 │
 ├── slurm_scripts/          # SLURM scripts used for running experiments
 │   ├── unet_b/
@@ -120,7 +127,8 @@ The experiments follow the pipeline below:
    - reduced-label experiments
    - frozen-encoder ablations
 7. Held-out inference and evaluation
-8. Result aggregation and visualisation
+8. Patient-level aggregation, paired statistical testing and bootstrap confidence intervals
+9. Publication figures, LaTeX tables and descriptive cardiac subgroup analysis
 
 ---
 
@@ -129,13 +137,13 @@ The experiments follow the pipeline below:
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/M-Aaliyah/3d-brain-ssl.git
+git clone https://github.com/M-Aaliyah/3d-medical-ssl.git
 ```
 
 2. Navigate to the project directory:
 
 ```bash
-cd 3d-brain-ssl
+cd 3d-medical-ssl
 ```
 
 3. Create the Conda environment and install the required dependencies:
@@ -168,22 +176,30 @@ be modified as required when reproducing the experiments elsewhere.
 
 ## Datasets
 
+| Dataset | Role | Partition sizes |
+| --- | --- | --- |
+| FOMO60K | MRI pretraining | 59,923 training / 605 validation volumes (standard split); FOMO2JOMO uses a separate 90/10 subject-level split |
+| BraTS2023-MEN | MRI segmentation | 691 / 100 / 209 cases (660 / 94 / 190 patients) |
+| AI-POD | CT pretraining | 60,662 training / 612 validation volumes |
+| CARE-Whole Heart | CT segmentation | 42 / 6 / 12 cases |
+
 We obtained the datasets from the following sources:
 
 - **Brain MRI pretraining dataset:** FOMO60K was used from
   `/vol/biodata/data/FOMO25/fomo-60k` on the department machines. The public
   FOMO MRI dataset is available through the
   [FOMO-MRI Hugging Face repository](https://huggingface.co/datasets/FOMO-MRI/FOMO50K).
+  The linked release is FOMO50K, not the original 60,528-volume FOMO60K snapshot
+  used in this study; exact pretraining reproduction requires the original authorised dataset version.
 
 - **Brain MRI downstream finetuning and evaluation dataset:** BraTS2023-MEN was
   used from `/vol/biodata/data/BraTS_2023_MEN/TrainData` on the department
   machines. The BraTS 2023 dataset is available through
   [Synapse](https://www.synapse.org/Synapse:syn51514106).
 
-- **Cardiac CT pretraining dataset:** The internal cardiac dataset used for the
-  original experiments is located at
-  `/vol/biodata/projects/aipod_October2025/studies_nifti_resampled` on the
-  department machines and requires authorised access.
+- **Cardiac CT pretraining dataset:** The private AI-POD cardiac CT collection used for the original experiments
+  requires authorised access and is not distributed through this repository.
+  Configure the local data path in the cardiac pretraining wrappers if you have access.
 
 - **Cardiac CT downstream finetuning and evaluation dataset:** CARE-Whole Heart is
   available from the
@@ -201,7 +217,7 @@ We obtained the datasets from the following sources:
 All commands should be run from the repository root:
 
 ```bash
-cd /path/to/3d-brain-ssl
+cd /path/to/3d-medical-ssl
 ```
 
 The SLURM scripts preserve the configurations and command-line arguments used for
@@ -240,7 +256,7 @@ Script filenames indicate the experiment stage and dataset. In general:
 
 Scripts under `archive/` should be ignored for final-result reproduction.
 
-For the cardiac CT experiments reported in the dissertation, use the experiment
+For the cardiac CT experiments reported in the paper, use the experiment
 scripts under:
 
 ```text
@@ -253,8 +269,8 @@ slurm_scripts/supervised/
 Additional ViT-Tiny CARE/Cardiac60k scripts correspond to exploratory experiments
 and are not part of the final reported cardiac evaluation.
 
-The released finetuning checkpoints can also be used to reproduce the reported
-metrics directly without repeating pretraining or downstream training. In this
+Where available, released finetuning checkpoints can be used to reproduce the
+reported metrics without repeating pretraining or downstream training. In this
 case, reproduction can begin from
 [Held-Out Evaluation and Result Aggregation](#8-held-out-evaluation-and-result-aggregation).
 
@@ -286,7 +302,7 @@ create_nnunet_labelsTs.py
 splits, while `create_label_efficiency_splits.py` creates the nested reduced-data
 training subsets used for the label-efficiency experiments.
 
-The exact split files used for the dissertation are retained under:
+The exact split files used for the paper are stored locally under:
 
 ```text
 artifacts/splits/
@@ -390,7 +406,7 @@ slurm_scripts/vit_tiny/jepa/
 slurm_scripts/mmunetvae/fomo2jomo/
 ```
 
-For the cardiac CT pretraining experiments reported in the dissertation, use:
+For the cardiac CT pretraining experiments reported in the paper, use:
 
 ```text
 slurm_scripts/unet_b/amaes/pretrain_cardiac60k.sh
@@ -406,8 +422,7 @@ A selected experiment can be submitted using:
 sbatch <path-to-pretraining-script>
 ```
 
-Final pretrained checkpoints associated with the reported experiments are also
-provided under:
+Final pretrained checkpoints associated with the reported experiments are organised under:
 
 ```text
 artifacts/models/pretraining/
@@ -474,7 +489,7 @@ artifacts/hp_search/
 ```
 
 For the reported experiments, these directories retain the collected
-`results.json` and selected `best_config.json` files. The repository also retains
+`results.json` and selected `best_config.json` files. The repository also uses
 the generated search-space configuration files:
 
 ```text
@@ -538,7 +553,7 @@ downstream dataset.
 
 Scripts containing `brats` or `brats_men` correspond to the brain MRI experiments.
 
-For the cardiac CT experiments reported in the dissertation, use the CARE scripts
+For the cardiac CT experiments reported in the paper, use the CARE scripts
 under:
 
 ```text
@@ -595,7 +610,8 @@ UNet-B AMAES, VoCo, from-scratch and nnU-Net scripts. ViT-Tiny CARE
 label-efficiency scripts are exploratory.
 
 The experiment otherwise follows the same finetuning procedure as the
-corresponding full-data experiment.
+corresponding full-data experiment, retaining the full-supervision hyperparameters and fixed
+validation and test partitions. The budgets refer to labelled training data, not total annotations.
 
 The exact reduced-data subsets stored under `artifacts/splits/` should be reused.
 Generating a new subset would constitute a new experiment rather than an exact
@@ -617,7 +633,9 @@ This is controlled using the finetuning argument:
 
 The frozen experiment therefore uses the same pretrained checkpoint, downstream
 dataset and split as the corresponding fully finetuned model, with
-`--freeze_encoder` added to the finetuning command.
+`--freeze_encoder` added to the finetuning command. The paper reports this ablation
+for brain MRI at 660 labelled patients; the newly initialised four-channel input
+layers of UNet-B and ViT-Tiny are also frozen.
 
 Some dedicated wrapper scripts also include `frozen` or `encoder_frozen` in their
 names and can be found using:
@@ -813,53 +831,318 @@ Generate per-case evaluation outputs
         ↓
 Run calculate_std_cases.py or calculate_std_cases_care.py
         ↓
-Obtain the final mean ± standard deviation statistics
+Obtain case-level summary statistics
 ```
 
-The final outputs are stored under:
+The evaluation outputs are stored under:
 
 ```text
 artifacts/results/
 ```
 
-The released result directories correspond to the experiments reported in the
-project report and can be used to check the expected metric values.
+The paper-specific result directories can be used to check the expected metric values.
 
 ---
 
-### 9. Visualisation
-
-Visualisation scripts are located under:
-
-```text
-src/visualisation/
-```
-
-The main scripts are:
-
-```text
-make_brain_segmentation_panel.py
-make_cardiac_segmentation_panel.py
-make_label_eff_plots.py
-```
-
-These scripts use saved experiment outputs to generate the label-efficiency plots
-and qualitative segmentation comparisons used in the dissertation.
-
-Generated figures are stored under:
-
-```text
-artifacts/figures/
-```
+For the paper, use the patient-level aggregation in [Statistical Analysis](#9-statistical-analysis)
+as the authoritative source for means, standard deviations, confidence intervals and significance
+markers. The earlier case-level summary utilities above are not a substitute for the paper's
+patient-level analysis: BraTS imaging sessions belonging to the same patient are averaged first.
 
 </details>
+
+---
+
+### 9. Statistical Analysis
+
+The paper's statistical analysis is implemented in `src/inference/significance_tests.py`.
+It runs on CPU, using existing held-out evaluation CSVs; no training or inference is required.
+Run the commands below from the repository root with the Conda environment activated.
+
+**Inputs.** The expected directory is `artifacts/results/`, with the experiment-specific paths defined
+in `brain_path()`, `heart_path()` and `frozen_path()` in the script. Each BraTS experiment must
+contain `brats_men_metrics.csv` with 209 test imaging cases, corresponding to 190 patients,
+and each CARE experiment must contain `care_metrics.csv` with 12 test cases and seven structures.
+The script verifies consistent cases, complete labels, finite metric values and unique case/label
+pairs across all configurations, including nnU-Net and the frozen-encoder experiments.
+
+First validate the inputs (writes `input_audit.csv`):
+
+```bash
+python src/inference/significance_tests.py --check-only
+```
+
+Reproduce the analysis settings reported in the paper:
+
+```bash
+python src/inference/significance_tests.py \
+    --root artifacts/results \
+    --output artifacts/significance_tests \
+    --bootstrap 10000 \
+    --seed 42 \
+    --correction none
+```
+
+Repeated BraTS sessions are averaged within each patient and macro-average metrics are then
+computed with equal weight across tumour regions or cardiac structures. The paired tests are
+two-sided t-tests of patient-level differences. Pointwise 95% confidence intervals are obtained
+from 10,000 paired patient-level bootstrap resamples. Positive gains indicate higher Dice or
+lower HD95; the latter is expressed in mm. Nominal significance is defined by unadjusted
+$p<0.05$; individual findings should be interpreted as exploratory. The inference is conditional
+on the fixed trained models and training subsets, not variability across training seeds.
+
+| Research question / analysis | Statistical comparison |
+| --- | --- |
+| RQ1 | Architecture-matched SSL versus scratch at full brain MRI supervision |
+| RQ2 | VoCo versus AMAES (UNet-B); VoCo versus Neuro-JEPA (ViT-Tiny); VoCo gain on ViT-Tiny versus UNet-B |
+| RQ3 | Architecture-matched SSL versus scratch at all brain training budgets; gain at 8 minus gain at 660 patients |
+| RQ4 | Architecture-matched SSL versus scratch at all four CARE training budgets |
+| Encoder adaptation | Full finetuning versus frozen encoder at 660 brain training patients |
+
+The script writes 560 planned tests (128 core macro-average comparisons) and descriptive statistics.
+`nnU-Net` is included as a descriptive supervised reference, not as the comparator in the paired SSL tests.
+
+| Output in `artifacts/significance_tests/` | Contents |
+| --- | --- |
+| `analysis_settings.json` | Test, correction, alpha, bootstrap seed and package versions |
+| `input_audit.csv` | Input inventory and sample sizes |
+| `all_tests.csv` | All paired contrasts, gains, confidence intervals and p-values |
+| `core_tests.csv` | Core comparisons |
+| `significant_tests.csv` | Comparisons meeting the selected significance threshold |
+| `model_scores.csv` | Absolute descriptive scores and confidence intervals |
+| `appendix_scores.csv` | Absolute scores with matched-scratch significance annotations |
+| `ablation_scores.csv` | Frozen and fully finetuned scores with ablation annotations |
+| `family_summary.csv` | Counts of tests and significant comparisons by correction family |
+
+Optional sensitivity analyses use Holm adjustment within the implemented comparison families.
+Write these to a **separate** directory to avoid overwriting the paper's unadjusted results:
+
+```bash
+python src/inference/significance_tests.py \
+    --correction budget --output artifacts/significance_tests_holm_budget
+
+python src/inference/significance_tests.py \
+    --correction rq --output artifacts/significance_tests_holm_rq
+```
+
+The `budget` option separates matched-scratch comparisons by training budget; the `rq` option
+separates the brain full- and reduced-supervision matched-scratch comparisons. Both retain
+separate families by dataset, comparison type and macro/structure scope. Neither adjusts
+confidence intervals nor provides study-wide family-wise error control.
+
+---
+
+### 10. Publication Figures
+
+#### Quantitative figures
+
+Generate the quantitative figures after completing Section 9. The script
+`src/visualisation/make_overview_plots.py` reads `all_tests.csv` and `model_scores.csv`
+from the statistical output directory.
+
+```bash
+python src/visualisation/make_overview_plots.py \
+    --stats artifacts/significance_tests \
+    --output artifacts/figures/significance_plots \
+    --format both
+```
+
+Selected output filenames used in the manuscript (PDF; PNG counterparts are also generated):
+
+| Figure | Filename |
+| --- | --- |
+| Brain MRI full-supervision gains (macro and tumour regions) | `fig2_brats_combined_gains.pdf` |
+| Direct objective and architecture contrasts | `fig3_brats_rq2_direct_contrasts.pdf` |
+| Brain MRI label efficiency | `fig3_brats_absolute_bars_no_asterisks.pdf` |
+| Change in gains between 8 and 660 patients | `appendix_gain_change_8_vs_660.pdf` |
+| Cardiac CT label efficiency | `fig4_care_absolute_bars_no_asterisks.pdf` |
+| Full-finetuning versus frozen-encoder gains | `appendix_finetuning_gains.pdf` |
+
+The script also generates region-specific brain plots, alternative bar/curve plots and versions
+with and without significance asterisks where supported. Both versions use identical estimates and
+confidence intervals. `--format pdf` or `--format png` generates only the requested format.
+
+For targeted regeneration:
+
+```bash
+# Only gain-change and encoder-adaptation contrasts
+python src/visualisation/make_overview_plots.py \
+    --only-appendix-contrasts --format both
+
+# Only cardiac CT absolute label-efficiency bars
+python src/visualisation/make_overview_plots.py \
+    --only-care-absolute-bars --format both
+
+# Include additional exploratory cardiac structure plots
+python src/visualisation/make_overview_plots.py \
+    --cardiac-structures --format both
+```
+
+#### Qualitative segmentation figures
+
+`src/visualisation/make_qualitative_figs.py` uses stored predictions, ground-truth masks,
+source images and official evaluation CSVs. It does not run training or inference. Generate
+predictions first using Section 8 if they are not already available locally.
+
+Run from the repository root. The default CARE image path is specific to the original cluster;
+set `--care-data` to your own preprocessed CARE directory. The original prediction paths are
+specified in `paths()` in the script. Where predictions are not distributed, regenerate them
+locally using the held-out evaluation workflow.
+
+Main-paper MRI/CT comparison (83 labelled MRI training patients and 6 labelled cardiac CT cases):
+
+```bash
+python -u src/visualisation/make_qualitative_figs.py \
+    --mode combined \
+    --brain-budget 83 --care-budget 6 \
+    --care-data /path/to/care-preprocessed/CARE \
+    --format both \
+    --output artifacts/figures/qualitative_figures
+```
+
+Appendix figures (MRI at 660 and 8 patients, cardiac CT at 42 and 1 cases):
+
+```bash
+python -u src/visualisation/make_qualitative_figs.py \
+    --mode appendix \
+    --care-data /path/to/care-preprocessed/CARE \
+    --format both \
+    --output artifacts/figures/qualitative_figures
+```
+
+| Mode | Output / purpose |
+| --- | --- |
+| `combined` | `qualitative_main_mri_ct_83_6` (default budgets) |
+| `appendix` | All brain and cardiac appendix panels |
+| `brain-appendix` | All six brain appendix panels |
+| `unet-appendix`, `vit-appendix`, `mmunet-appendix` | Both budgets for one brain architecture |
+| `unet-660`, `unet-8`, `vit-660`, `vit-8`, `mmunet-660`, `mmunet-8` | Individual brain appendix panels |
+| `care`, `care-42`, `care-1` | Both or individual cardiac appendix panels |
+| `rq123` | Additional VoCo brain comparison (660 and 8 patients; not required for the current main figure) |
+| `all` | All figure modes, including additional/legacy comparisons |
+
+The appendix output stems are `appendix_qualitative_brain_{unet,vit,mmunet}_{660,8}`
+and `appendix_qualitative_care_{42,1}`. The script also saves case-selection information,
+figure manifests and panel score CSVs. Use these to verify the selected cases, slices, alignment
+and official metric annotations. Brain MRI annotations include voxel-wise and lesion-wise Dice
+and HD95; cardiac annotations are voxel-wise. Scores are full-volume metrics, not slice metrics.
+Automatic case selection uses representative cohort performance and ground-truth visibility;
+manual selection is explicitly recorded when using case overrides. The default MRI visibility
+thresholds are 30 pixels and 15% of tumour area per exclusive class on the selected slice.
+
+Useful path and selection options:
+
+| Option | Purpose |
+| --- | --- |
+| `--root` | Repository root (default: current working directory) |
+| `--results-root` | Official evaluation CSV root (default: `artifacts/results`) |
+| `--paths-json` | Prediction directory overrides, keyed e.g. `brain660.us`, `brain8.ua`, `care42.nn` |
+| `--metrics-json` | Official metric CSV overrides, keyed e.g. `brain83.us`, `care6.nn` |
+| `--brain-nnunet-main`, `--care-nnunet-main` | nnU-Net prediction directories for the combined budgets |
+| `--brain-nnunet-low`, `--care-nnunet-low` | nnU-Net prediction directories for the 8-patient / 1-case panels |
+| `--brain-case`, `--mmunet-case`, `--care-case`, `--rq123-case` | Optional manual case selection |
+| `--brain-min-class-pixels`, `--brain-min-class-fraction` | MRI ground-truth visibility thresholds |
+| `--no-nnunet-main`, `--no-scores` | Optional presentation variants, not the reported paper setting |
+
+For the paper figures, keep the default strict completeness/alignment checks and score annotations.
+Use `--help` to inspect all options. Do not use `--allow-incomplete` for exact reproduction.
+
+---
+
+### 11. Appendix Tables
+
+Generate the six main quantitative LaTeX tables after Section 9:
+
+```bash
+python src/visualisation/make_results_tables.py \
+    --statistics artifacts/significance_tests \
+    --output artifacts/tables/significance_tables
+```
+
+| Generated file | Contents |
+| --- | --- |
+| `brats_voxelwise_results.tex` | Voxel-wise brain MRI results, all budgets |
+| `brats_lesionwise_results.tex` | Lesion-wise brain MRI results, all budgets |
+| `brats_voxelwise_ablation.tex` | Voxel-wise frozen versus fully finetuned results |
+| `brats_lesionwise_ablation.tex` | Lesion-wise frozen versus fully finetuned results |
+| `care_dice.tex` | Cardiac CT Dice, all structures and budgets |
+| `care_hd95.tex` | Cardiac CT HD95, all structures and budgets |
+
+The generator validates the sample sizes and significance markers against `analysis_settings.json`.
+The default shows region/structure-level and macro-average significance markers; add
+`--macro-only-stars` for an alternative presentation. The tables use patient-level mean ± sample
+standard deviation and preserve the LaTeX labels used for cross-referencing in the manuscript.
+Include the generated files in the manuscript using `\input{...}` (requires `booktabs` and
+`adjustbox`). The manuscript may use renamed copies of these generated files.
+The CARE site-stratified table is generated separately in Section 12.
+
+---
+
+### 12. Cardiac Structure and Site-Stratified Analysis
+
+`src/inference/care_stratified_analysis.py` generates descriptive analyses across all 16 CARE
+model/budget configurations, using the existing case-level metrics. No subgroup significance tests
+are performed.
+
+Generate the structure-level summaries and heatmaps:
+
+```bash
+python src/inference/care_stratified_analysis.py \
+    --root artifacts/results \
+    --output artifacts/figures/plots \
+    --format both
+```
+
+The script creates `care_site_map_template.csv` if absent. Fill the `Case,Site` mapping with
+**verified** acquisition-site assignments, using the anonymised labels A, B and G (four test cases
+per site). Do not infer sites from case prefixes. The blank template is not a valid site map until
+completed. If the verified map is not available for sharing, site-stratified reproduction requires
+access to the authorised metadata.
+
+Generate the site-stratified figures using the completed map. The following commands keep the
+original map location but put the figures in the paper figure directory:
+
+```bash
+python src/inference/care_stratified_analysis.py \
+    --root artifacts/results \
+    --site-map artifacts/figures/plots/care_site_map_template.csv \
+    --output artifacts/figures/significance_plots \
+    --format both
+```
+
+Key outputs include `appendix_care_site_all_budgets_absolute.pdf`,
+`appendix_care_site_all_budgets_gain.pdf`, `care_stratified_site_case_scores.csv`,
+`care_stratified_site_summary.csv` and the structure difficulty and summary CSVs/heatmaps.
+Site averages are computed after macro-averaging the seven structures within each case.
+There are only four held-out cases per site; results are exploratory and not external-site validation.
+
+Generate the compact site-stratified appendix table used in the paper:
+
+```bash
+python src/visualisation/make_care_site_tables.py \
+    --root artifacts/results \
+    --site-map artifacts/figures/plots/care_site_map_template.csv \
+    --output artifacts/tables/significance_tables \
+    --macro-only
+```
+
+This writes `care_site_all_budgets.tex`. Omit `--macro-only` to generate six additional
+site-specific Dice/HD95 structure tables. Alternatively, pass `--case-scores` with the
+previously generated `care_stratified_site_case_scores.csv` to generate only the macro table.
+Both routes require the verified site map.
+
+**Optional exploratory analyses.** A previously generated structure summary can be plotted
+without raw results using `--structure-summary`. To investigate physical structure volume,
+provide both `--mask-map` (CSV with `Case,Mask` ground-truth NIfTI paths) and `--label-map`
+(JSON mapping MYO, LA, LV, RA, RV, AO and PA to the verified integer labels). This optional
+volume analysis is not required for reproduction of the reported paper results.
 
 ---
 
 ## Model Checkpoints and Results
 
 Pretraining and finetuning checkpoints associated with the reported experiments
-are stored under:
+are organised under (subject to release availability):
 
 ```text
 artifacts/models/
@@ -882,14 +1165,43 @@ artifacts/hp_search/
 For the reported searches, these include `results.json` and `best_config.json`
 files.
 
-The held-out evaluation outputs included in the report are stored under:
+The held-out evaluation outputs used for the paper are organised under:
 
 ```text
 artifacts/results/
 ```
 
-These include per-case metric files, summary files and the aggregated statistics
-used to produce the results in the report.
+These include per-case metric files and summary files. The paper uses the
+patient-level aggregates generated in Section 9.
+
+---
+
+## Reproducibility and Availability
+
+- **Code and configurations:** the training, evaluation and analysis entry points are documented above.
+- **Dependencies:** install using `environment.yml`. For exact reproduction, use the recorded package versions from the experimental environment if supplied. The analysis writes NumPy, pandas and SciPy versions to `analysis_settings.json`. Record the full environment, CUDA and GPU details when repeating the experiments.
+- **Data:** BraTS2023-MEN, CARE-Whole Heart and the public FOMO release are accessible subject to their respective terms; the original FOMO60K snapshot differs from the current FOMO50K release. AI-POD is private, so exact cardiac pretraining requires authorised access.
+- **Artifacts:** only checkpoints, split files, metrics and figures whose redistribution is authorised should be released. Check the repository's actual file inventory and Git LFS objects for availability. Raw medical images are not distributed here. Qualitative reproduction requires local access to the images, masks and saved predictions.
+- **Licence:** refer to the repository licence when provided and the original licences of adapted code, datasets and checkpoints. Public visibility alone does not confer redistribution rights.
+
+See the [MIDL reproducibility guidelines](https://www.midl.io/reproducibility).
+
+---
+
+## Citation
+
+If using this framework, please cite the accompanying manuscript:
+
+```bibtex
+@unpublished{merchant2027controlled,
+  author = {Merchant, Aaliyah and Glocker, Ben and Mehta, Raghav},
+  title = {A Controlled Evaluation of Self-Supervised Pretraining Strategies for 3D Medical Image Segmentation},
+  year = {2027},
+  note = {Manuscript}
+}
+```
+
+The citation is provisional until publication details are available. Please also cite the original SSL methods, datasets, nnU-Net and evaluation tools where applicable.
 
 ---
 
