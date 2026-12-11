@@ -5,7 +5,7 @@ Department of Computing, Imperial College London, UK
 
 Research code accompanying our manuscript on self-supervised learning (SSL) for 3D medical image segmentation. This framework supports controlled comparisons of four SSL objectives across backbone architectures, labelled training-data budgets, complementary segmentation metrics and two imaging domains.
 
-The repository documents the experimental pipeline from data preparation and pretraining through independently optimised downstream adaptation, held-out evaluation, statistical analysis and publication figure generation.
+The repository documents the experimental pipeline from data preparation and pretraining through independently optimised downstream adaptation, held-out evaluation, statistical analysis and figure generation.
 
 ---
 
@@ -34,7 +34,7 @@ The repository documents the experimental pipeline from data preparation and pre
   - [7. nnU-Net Supervised Reference](#7-nnunet-supervised-reference)
   - [8. Held-Out Evaluation and Result Aggregation](#8-held-out-evaluation-and-result-aggregation)
   - [9. Statistical Analysis](#9-statistical-analysis)
-  - [10. Figures](#10-publication-figures)
+  - [10. Figures](#10-figures)
   - [11. Appendix Tables](#11-appendix-tables)
   - [12. Cardiac Structure and Site-Stratified Analysis](#12-cardiac-structure-and-site-stratified-analysis)
 - [Model Checkpoints and Results](#model-checkpoints-and-results)
@@ -142,7 +142,7 @@ The experiments follow the pipeline below:
    - frozen-encoder ablations
 7. Held-out inference and evaluation
 8. Patient-level aggregation, paired statistical testing and bootstrap confidence intervals
-9. Publication figures, LaTeX tables and descriptive cardiac subgroup analysis
+9. Figures, LaTeX tables and descriptive cardiac subgroup analysis
 
 ---
 
@@ -953,7 +953,7 @@ confidence intervals nor provides study-wide family-wise error control.
 
 ---
 
-### 10. Publication Figures
+### 10. Figures
 
 #### Quantitative figures
 
